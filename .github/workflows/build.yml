@@ -20,7 +20,7 @@ jobs:
           java-version: '17'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Create Android WebView project
         run: |
@@ -32,6 +32,8 @@ jobs:
           # Копируем ваш HTML и иконку в assets
           cp index.html android/app/src/main/assets/index.html
           if [ -f icon.svg ]; then cp icon.svg android/app/src/main/assets/icon.svg; fi
+          if [ -f manifest.json ]; then cp manifest.json android/app/src/main/assets/manifest.json; fi
+          if [ -f sw.js ]; then cp sw.js android/app/src/main/assets/sw.js; fi
 
           # settings.gradle
           cat > android/settings.gradle << 'EOF'
@@ -115,7 +117,7 @@ jobs:
           }
           EOF
 
-          # strings.xml / styles
+          # strings.xml
           cat > android/app/src/main/res/values/strings.xml << 'EOF'
           <resources><string name="app_name">Fly Launcher</string></resources>
           EOF

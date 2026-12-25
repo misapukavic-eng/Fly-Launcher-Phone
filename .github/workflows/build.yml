@@ -29,11 +29,15 @@ jobs:
           mkdir -p android/app/src/main/res/values
           mkdir -p android/app/src/main/res/mipmap-hdpi
 
-          # Копируем ваш HTML и иконку в assets
+          # Копируем HTML и сопутствующие файлы в assets
           cp index.html android/app/src/main/assets/index.html
           if [ -f icon.svg ]; then cp icon.svg android/app/src/main/assets/icon.svg; fi
           if [ -f manifest.json ]; then cp manifest.json android/app/src/main/assets/manifest.json; fi
           if [ -f sw.js ]; then cp sw.js android/app/src/main/assets/sw.js; fi
+
+          # Минимальная валидная иконка 1x1 PNG (чтобы AAPT2 не упал из-за отсутствия ic_launcher)
+          printf '\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc```\x00\x00\x00\x04\x00\x01\xf6\x178U\x00\x00\x00\x00IEND\xaeB`\x82' \
+            > android/app/src/main/res/mipmap-hdpi/ic_launcher.png
 
           # settings.gradle
           cat > android/settings.gradle << 'EOF'
@@ -78,7 +82,7 @@ jobs:
           # AndroidManifest.xml
           cat > android/app/src/main/AndroidManifest.xml << 'EOF'
           <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+          <manifest xmlns:android="[http://schemas.android.com/apk/res/android](http://schemas.android.com/apk/res/android)">
               <uses-permission android:name="android.permission.INTERNET"/>
               <application
                   android:label="Fly Launcher"
@@ -125,7 +129,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/gradle-build-action@v3
         with:
-          gradle-version: '8.1.4'
+          gradle-version: '8.4'
 
       - name: Build Debug APK
         working-directory: android

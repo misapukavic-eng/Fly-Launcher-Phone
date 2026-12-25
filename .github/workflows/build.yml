@@ -13,7 +13,7 @@ jobs:
       - name: Checkout кода
         uses: actions/checkout@v4
 
-      - name: Установка Node.js 18 (стабильная версия)
+      - name: Установка Node.js 18
         uses: actions/setup-node@v4
         with:
           node-version: '18'
@@ -24,43 +24,50 @@ jobs:
           distribution: 'zulu'
           java-version: '17'
 
-      - name: Подготовка окружения и установка Capacitor
+      - name: Подготовка проекта (FIX webDir)
         run: |
-          # Если в репо уже есть package.json или node_modules, удаляем их, чтобы не было конфликтов
-          rm -rf node_modules package-lock.json
+          # 1. Создаем папку www (стандарт для Capacitor)
+          mkdir -p www
           
-          # Создаем чистый package.json
+          # 2. Копируем index.html в папку www
+          cp index.html www/index.html
+          
+          # 3. Если есть icon.png, тоже кладем в www (чтобы потом скопировать)
+          if [ -f icon.png ]; then
+            cp icon.png www/icon.png
+          fi
+
+          # 4. Чистый package.json
           echo '{"name":"fly-launcher","version":"1.0.0","private":true}' > package.json
           
-          # Устанавливаем Capacitor (используем флаг --legacy-peer-deps для избежания конфликтов версий)
+          # 5. Установка Capacitor
           npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
           
-          # Создаем конфиг вручную
+          # 6. КОНФИГ: указываем webDir: "www" (вместо точки!)
           cat > capacitor.config.json << EOF
           {
             "appId": "com.fly.launcher",
             "appName": "Fly Launcher",
-            "webDir": ".",
+            "webDir": "www",
             "bundledWebRuntime": false
           }
           EOF
           
-          # Добавляем Android платформу
+          # 7. Добавляем Android и синхронизируем
           npx cap add android
-          
-          # Синхронизируем веб-контент
           npx cap sync android
 
-      - name: Установка иконки
+      - name: Установка иконки в Android
         run: |
-          if [ -f icon.png ]; then
+          # Берем иконку из папки www (куда мы её положили выше)
+          if [ -f www/icon.png ]; then
             for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
               mkdir -p android/app/src/main/res/mipmap-$density
-              cp icon.png android/app/src/main/res/mipmap-$density/ic_launcher.png
+              cp www/icon.png android/app/src/main/res/mipmap-$density/ic_launcher.png
             done
             echo "Иконка установлена"
           else
-            echo "Иконка не найдена, используется стандартная"
+            echo "Иконка не найдена"
           fi
 
       - name: Сборка APK

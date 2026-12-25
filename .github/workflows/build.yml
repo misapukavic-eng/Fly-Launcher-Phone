@@ -10,64 +10,64 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout кода
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Установка Node.js 18
+      - name: Node 20
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
+          node-version: '20'
 
-      - name: Установка Java JDK 17
+      - name: Java 17
         uses: actions/setup-java@v4
         with:
-          distribution: 'zulu'
+          distribution: 'temurin'
           java-version: '17'
 
-      - name: Подготовка проекта (FIX webDir)
+      - name: Setup Capacitor 7
         run: |
           mkdir -p www
           cp index.html www/index.html
-          if [ -f icon.png ]; then cp icon.png www/icon.png; fi
+          [ -f icon.png ] && cp icon.png www/icon.png
 
           echo '{"name":"fly-launcher","version":"1.0.0","private":true}' > package.json
-          npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
-          
-          cat > capacitor.config.json << EOF
+          # ФИКСИРУЕМ 7-ю мажорку -> новый Gradle, который читает class file 65
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 --legacy-peer-deps
+
+          cat > capacitor.config.json << 'EOF'
           {
             "appId": "com.fly.launcher",
             "appName": "Fly Launcher",
-            "webDir": "www",
-            "bundledWebRuntime": false
+            "webDir": "www"
           }
           EOF
-          
+
           npx cap add android
           npx cap sync android
 
-      - name: Установка иконки
+      - name: Force Gradle 8.11.1 (FIX major version 65)
+        run: |
+          # Поднимаем wrapper на версию, которая поддерживает Java 21 (class file 65)
+          sed -i 's#distributionUrl=.*#distributionUrl=https\\://services.gradle.org/distributions/gradle-8.11.1-bin.zip#' android/gradle/wrapper/gradle-wrapper.properties
+          cat android/gradle/wrapper/gradle-wrapper.properties
+
+      - name: Icon
         run: |
           if [ -f www/icon.png ]; then
-            for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
-              mkdir -p android/app/src/main/res/mipmap-$density
-              cp www/icon.png android/app/src/main/res/mipmap-$density/ic_launcher.png
+            for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+              mkdir -p android/app/src/main/res/mipmap-$d
+              cp www/icon.png android/app/src/main/res/mipmap-$d/ic_launcher.png
             done
           fi
 
-      - name: Очистка кэша Gradle (FIX Jar error)
+      - name: Build APK
         run: |
-          # Удаляем старый кэш, который вызывает ошибку с bcprov.jar
-          rm -rf ~/.gradle/caches/
-          rm -rf android/.gradle/
-
-      - name: Сборка APK
-        run: |
+          rm -rf ~/.gradle/caches/ android/.gradle/
           cd android
           chmod +x gradlew
-          # --no-daemon важен для стабильности в CI
           ./gradlew assembleDebug --no-daemon --stacktrace
 
-      - name: Загрузка APK
+      - name: Upload
         uses: actions/upload-artifact@v4
         with:
           name: FlyLauncher-APK

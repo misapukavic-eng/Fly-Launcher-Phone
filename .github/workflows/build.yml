@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build APK from HTML
 
 on:
   push:
@@ -8,43 +8,129 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: ./Fly-Launcher-Phone
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '21'
+          java-version: '17'
 
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
 
-      - name: Build web assets
-        run: npm run build
+      - name: Create Android WebView project
+        run: |
+          mkdir -p android/app/src/main/java/com/floyii/launcher/phone
+          mkdir -p android/app/src/main/assets
+          mkdir -p android/app/src/main/res/values
+          mkdir -p android/app/src/main/res/mipmap-hdpi
 
-      - name: Sync Capacitor
-        run: npx cap sync android
+          # Копируем ваш HTML и иконку в assets
+          cp index.html android/app/src/main/assets/index.html
+          if [ -f icon.svg ]; then cp icon.svg android/app/src/main/assets/icon.svg; fi
 
-      - name: Make gradlew executable
-        run: chmod +x android/gradlew
+          # settings.gradle
+          cat > android/settings.gradle << 'EOF'
+          rootProject.name = "FlyLauncher"
+          include ':app'
+          EOF
+
+          # build.gradle (project)
+          cat > android/build.gradle << 'EOF'
+          buildscript {
+              repositories { google(); mavenCentral() }
+              dependencies { classpath 'com.android.tools.build:gradle:8.1.4' }
+          }
+          allprojects {
+              repositories { google(); mavenCentral() }
+          }
+          EOF
+
+          # app/build.gradle
+          cat > android/app/build.gradle << 'EOF'
+          plugins { id 'com.android.application' }
+          android {
+              namespace 'com.floyii.launcher.phone'
+              compileSdk 34
+              defaultConfig {
+                  applicationId "com.floyii.launcher.phone"
+                  minSdk 24
+                  targetSdk 34
+                  versionCode 1
+                  versionName "21.0"
+              }
+              buildTypes {
+                  debug { minifyEnabled false }
+              }
+          }
+          dependencies {
+              implementation 'androidx.appcompat:appcompat:1.6.1'
+              implementation 'androidx.webkit:webkit:1.9.0'
+          }
+          EOF
+
+          # AndroidManifest.xml
+          cat > android/app/src/main/AndroidManifest.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET"/>
+              <application
+                  android:label="Fly Launcher"
+                  android:icon="@mipmap/ic_launcher"
+                  android:theme="@style/Theme.AppCompat.NoActionBar"
+                  android:usesCleartextTraffic="true">
+                  <activity android:name=".MainActivity" android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN"/>
+                          <category android:name="android.intent.category.LAUNCHER"/>
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          # MainActivity.java
+          cat > android/app/src/main/java/com/floyii/launcher/phone/MainActivity.java << 'EOF'
+          package com.floyii.launcher.phone;
+          import android.os.Bundle;
+          import android.webkit.*;
+          import androidx.appcompat.app.AppCompatActivity;
+          public class MainActivity extends AppCompatActivity {
+              @Override protected void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  WebView wv = new WebView(this);
+                  WebSettings ws = wv.getSettings();
+                  ws.setJavaScriptEnabled(true);
+                  ws.setDomStorageEnabled(true);
+                  ws.setAllowFileAccess(true);
+                  ws.setMediaPlaybackRequiresUserGesture(false);
+                  wv.setWebChromeClient(new WebChromeClient());
+                  wv.loadUrl("file:///android_asset/index.html");
+                  setContentView(wv);
+              }
+          }
+          EOF
+
+          # strings.xml / styles
+          cat > android/app/src/main/res/values/strings.xml << 'EOF'
+          <resources><string name="app_name">Fly Launcher</string></resources>
+          EOF
+
+      - name: Setup Gradle
+        uses: gradle/gradle-build-action@v3
+        with:
+          gradle-version: '8.1.4'
 
       - name: Build Debug APK
-        working-directory: ./Fly-Launcher-Phone/android
-        run: ./gradlew assembleDebug
+        working-directory: android
+        run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Fly-Launcher-debug
-          path: Fly-Launcher-Phone/android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk

@@ -26,24 +26,13 @@ jobs:
 
       - name: Подготовка проекта (FIX webDir)
         run: |
-          # 1. Создаем папку www (стандарт для Capacitor)
           mkdir -p www
-          
-          # 2. Копируем index.html в папку www
           cp index.html www/index.html
-          
-          # 3. Если есть icon.png, тоже кладем в www (чтобы потом скопировать)
-          if [ -f icon.png ]; then
-            cp icon.png www/icon.png
-          fi
+          if [ -f icon.png ]; then cp icon.png www/icon.png; fi
 
-          # 4. Чистый package.json
           echo '{"name":"fly-launcher","version":"1.0.0","private":true}' > package.json
-          
-          # 5. Установка Capacitor
           npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
           
-          # 6. КОНФИГ: указываем webDir: "www" (вместо точки!)
           cat > capacitor.config.json << EOF
           {
             "appId": "com.fly.launcher",
@@ -53,28 +42,30 @@ jobs:
           }
           EOF
           
-          # 7. Добавляем Android и синхронизируем
           npx cap add android
           npx cap sync android
 
-      - name: Установка иконки в Android
+      - name: Установка иконки
         run: |
-          # Берем иконку из папки www (куда мы её положили выше)
           if [ -f www/icon.png ]; then
             for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
               mkdir -p android/app/src/main/res/mipmap-$density
               cp www/icon.png android/app/src/main/res/mipmap-$density/ic_launcher.png
             done
-            echo "Иконка установлена"
-          else
-            echo "Иконка не найдена"
           fi
+
+      - name: Очистка кэша Gradle (FIX Jar error)
+        run: |
+          # Удаляем старый кэш, который вызывает ошибку с bcprov.jar
+          rm -rf ~/.gradle/caches/
+          rm -rf android/.gradle/
 
       - name: Сборка APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          # --no-daemon важен для стабильности в CI
+          ./gradlew assembleDebug --no-daemon --stacktrace
 
       - name: Загрузка APK
         uses: actions/upload-artifact@v4

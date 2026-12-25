@@ -13,10 +13,10 @@ jobs:
       - name: Checkout кода
         uses: actions/checkout@v4
 
-      - name: Установка Node.js 20
+      - name: Установка Node.js 18 (стабильная версия)
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '18'
 
       - name: Установка Java JDK 17
         uses: actions/setup-java@v4
@@ -24,15 +24,18 @@ jobs:
           distribution: 'zulu'
           java-version: '17'
 
-      - name: Ручная настройка Capacitor (без cap init)
+      - name: Подготовка окружения и установка Capacitor
         run: |
-          # 1. Создаем package.json вручную, чтобы избежать конфликтов
+          # Если в репо уже есть package.json или node_modules, удаляем их, чтобы не было конфликтов
+          rm -rf node_modules package-lock.json
+          
+          # Создаем чистый package.json
           echo '{"name":"fly-launcher","version":"1.0.0","private":true}' > package.json
           
-          # 2. Устанавливаем Capacitor
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          # Устанавливаем Capacitor (используем флаг --legacy-peer-deps для избежания конфликтов версий)
+          npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
           
-          # 3. Создаем capacitor.config.json вручную (это надежнее чем cap init)
+          # Создаем конфиг вручную
           cat > capacitor.config.json << EOF
           {
             "appId": "com.fly.launcher",
@@ -42,10 +45,10 @@ jobs:
           }
           EOF
           
-          # 4. Добавляем платформу Android
+          # Добавляем Android платформу
           npx cap add android
           
-          # 5. Синхронизируем веб-файлы с Android проектом
+          # Синхронизируем веб-контент
           npx cap sync android
 
       - name: Установка иконки

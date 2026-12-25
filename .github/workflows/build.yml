@@ -10,10 +10,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout репозитория
+      - name: Checkout кода
         uses: actions/checkout@v4
 
-      - name: Установка Node.js
+      - name: Установка Node.js 20
         uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -24,44 +24,33 @@ jobs:
           distribution: 'zulu'
           java-version: '17'
 
-      - name: Генерация иконки (автоматически)
-        run: |
-          # Создаем SVG иконку прямо в коде
-          cat > icon.svg << 'EOF'
-          <svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="g" x1="0%" y1="100%" x2="100%" y2="0%">
-                <stop offset="0%" stop-color="#d946ef"/>
-                <stop offset="100%" stop-color="#8b5cf6"/>
-              </linearGradient>
-            </defs>
-            <rect width="1024" height="1024" fill="#0f0518"/>
-            <path d="M200,850 C250,600 400,400 550,250 C650,150 800,100 900,150 C750,300 600,450 500,600 C400,750 300,800 200,850 Z" fill="url(#g)"/>
-            <path d="M300,750 C400,550 600,350 800,250 C650,400 500,550 300,750 Z" fill="#a855f7" opacity="0.8"/>
-          </svg>
-          EOF
-          
-          # Конвертируем SVG в PNG (нужен librsvg или imagemagick, но проще использовать node-canvas или просто оставить SVG если поддерживается, но для Android нужен PNG)
-          # Установим конвертер
-          sudo apt-get install -y librsvg2-bin
-          rsvg-convert -w 1024 -h 1024 icon.svg -o icon.png
-          echo "Иконка сгенерирована!"
-
-      - name: Инициализация проекта и Capacitor
+      - name: Инициализация проекта
         run: |
           npm init -y
+          # Важно: --web-dir=. указывает, что сайт лежит в корне
           npx cap init "Fly Launcher" "com.fly.launcher" --web-dir=.
           npx cap add android
           npx cap sync android
 
-      - name: Установка иконки в проект Android
+      - name: Копирование иконки (безопасный метод)
         run: |
+          # Создаем папки для всех разрешений
+          mkdir -p android/app/src/main/res/mipmap-hdpi
+          mkdir -p android/app/src/main/res/mipmap-mdpi
+          mkdir -p android/app/src/main/res/mipmap-xhdpi
+          mkdir -p android/app/src/main/res/mipmap-xxhdpi
+          mkdir -p android/app/src/main/res/mipmap-xxxhdpi
+          
+          # Если icon.png есть в корне, копируем его. Если нет - ничего не делаем, чтобы не ломать сборку
           if [ -f icon.png ]; then
-            for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
-              mkdir -p android/app/src/main/res/mipmap-$density
-              cp icon.png android/app/src/main/res/mipmap-$density/ic_launcher.png
-            done
-            echo "Иконка установлена во все плотности!"
+            cp icon.png android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+            cp icon.png android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+            cp icon.png android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+            cp icon.png android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+            cp icon.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+            echo "✅ Иконка установлена!"
+          else
+            echo "⚠️ Файл icon.png не найден, используется стандартная иконка."
           fi
 
       - name: Сборка APK
@@ -70,7 +59,7 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Загрузка APK
+      - name: Загрузка результата
         uses: actions/upload-artifact@v4
         with:
           name: FlyLauncher-APK

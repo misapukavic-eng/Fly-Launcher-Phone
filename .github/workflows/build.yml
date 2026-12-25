@@ -8,6 +8,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./Fly-Launcher-Phone
 
     steps:
       - name: Checkout
@@ -37,11 +40,11 @@ jobs:
         run: chmod +x android/gradlew
 
       - name: Build Debug APK
-        working-directory: android
+        working-directory: ./Fly-Launcher-Phone/android
         run: ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Fly-Launcher-debug
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: Fly-Launcher-Phone/android/app/build/outputs/apk/debug/app-debug.apk

@@ -1,13 +1,9 @@
-name: Build
-
-on:
-  push:
-  workflow_dispatch:
+name: build
+on: [push, workflow_dispatch]
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v5
 
@@ -17,13 +13,17 @@ jobs:
           java-version: '21'
 
       - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '8.14'
 
       - name: Build
         run: |
-          chmod +x gradlew
-          ./gradlew build
+          unzip -oq '*.zip' 2>/dev/null || true
+          ls -R
+          cd "$(dirname "$(find . -name 'build.gradle*' | head -n 1)")"
+          gradle build --stacktrace
 
       - uses: actions/upload-artifact@v6
         with:
           name: mod-jar
-          path: build/libs/*.jar
+          path: '**/build/libs/*.jar'

@@ -24,40 +24,54 @@ jobs:
           distribution: 'zulu'
           java-version: '17'
 
+      - name: Генерация иконки (автоматически)
+        run: |
+          # Создаем SVG иконку прямо в коде
+          cat > icon.svg << 'EOF'
+          <svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g" x1="0%" y1="100%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#d946ef"/>
+                <stop offset="100%" stop-color="#8b5cf6"/>
+              </linearGradient>
+            </defs>
+            <rect width="1024" height="1024" fill="#0f0518"/>
+            <path d="M200,850 C250,600 400,400 550,250 C650,150 800,100 900,150 C750,300 600,450 500,600 C400,750 300,800 200,850 Z" fill="url(#g)"/>
+            <path d="M300,750 C400,550 600,350 800,250 C650,400 500,550 300,750 Z" fill="#a855f7" opacity="0.8"/>
+          </svg>
+          EOF
+          
+          # Конвертируем SVG в PNG (нужен librsvg или imagemagick, но проще использовать node-canvas или просто оставить SVG если поддерживается, но для Android нужен PNG)
+          # Установим конвертер
+          sudo apt-get install -y librsvg2-bin
+          rsvg-convert -w 1024 -h 1024 icon.svg -o icon.png
+          echo "Иконка сгенерирована!"
+
       - name: Инициализация проекта и Capacitor
         run: |
           npm init -y
-          # ЗДЕСЬ МЕНЯЙ НАЗВАНИЕ И ПАКЕТ НА СВОИ
           npx cap init "Fly Launcher" "com.fly.launcher" --web-dir=.
           npx cap add android
           npx cap sync android
 
-      - name: Установка иконки (если файл icon.png существует)
+      - name: Установка иконки в проект Android
         run: |
           if [ -f icon.png ]; then
-            mkdir -p android/app/src/main/res/mipmap-hdpi
-            mkdir -p android/app/src/main/res/mipmap-mdpi
-            mkdir -p android/app/src/main/res/mipmap-xhdpi
-            mkdir -p android/app/src/main/res/mipmap-xxhdpi
-            mkdir -p android/app/src/main/res/mipmap-xxxhdpi
-            cp icon.png android/app/src/main/res/mipmap-hdpi/ic_launcher.png
-            cp icon.png android/app/src/main/res/mipmap-mdpi/ic_launcher.png
-            cp icon.png android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
-            cp icon.png android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
-            cp icon.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-            echo "Иконка успешно установлена!"
-          else
-            echo "Файл icon.png не найден, используется иконка по умолчанию."
+            for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+              mkdir -p android/app/src/main/res/mipmap-$density
+              cp icon.png android/app/src/main/res/mipmap-$density/ic_launcher.png
+            done
+            echo "Иконка установлена во все плотности!"
           fi
 
-      - name: Сборка APK (Debug)
+      - name: Сборка APK
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Загрузка готового APK
+      - name: Загрузка APK
         uses: actions/upload-artifact@v4
         with:
-          name: FlyLauncher-Release
+          name: FlyLauncher-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk

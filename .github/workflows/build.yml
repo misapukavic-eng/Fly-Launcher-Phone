@@ -29,7 +29,7 @@ jobs:
           mkdir -p android/app/src/main/res/values
           mkdir -p android/app/src/main/res/mipmap-hdpi
 
-          # Копируем HTML и сопутствующие файлы в assets
+          # Копируем ваш HTML и сопутствующие файлы в assets
           cp index.html android/app/src/main/assets/index.html
           if [ -f icon.svg ]; then cp icon.svg android/app/src/main/assets/icon.svg; fi
           if [ -f manifest.json ]; then cp manifest.json android/app/src/main/assets/manifest.json; fi
@@ -38,6 +38,12 @@ jobs:
           # Минимальная валидная иконка 1x1 PNG (чтобы AAPT2 не упал из-за отсутствия ic_launcher)
           printf '\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x02\x00\x00\x00\x90wS\xde\x00\x00\x00\x0cIDATx\x9cc```\x00\x00\x00\x04\x00\x01\xf6\x178U\x00\x00\x00\x00IEND\xaeB`\x82' \
             > android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+
+          # gradle.properties
+          cat > android/gradle.properties << 'EOF'
+          android.useAndroidX=true
+          android.nonTransitiveRClass=true
+          EOF
 
           # settings.gradle
           cat > android/settings.gradle << 'EOF'
@@ -126,14 +132,18 @@ jobs:
           <resources><string name="app_name">Fly Launcher</string></resources>
           EOF
 
-      - name: Setup Gradle
-        uses: gradle/gradle-build-action@v3
-        with:
-          gradle-version: '8.4'
+      - name: Setup Gradle Wrapper
+        run: |
+          cd android
+          GRADLE_ZIP="gradle-8.4-bin.zip"
+          curl -fsSL "[https://services.gradle.org/distributions/$](https://services.gradle.org/distributions/$){GRADLE_ZIP}" -o "/tmp/${GRADLE_ZIP}"
+          unzip -q "/tmp/${GRADLE_ZIP}" -d /tmp/gradle
+          /tmp/gradle/gradle-8.4/bin/gradle wrapper --gradle-version 8.4 --distribution-type bin
+          chmod +x gradlew
 
       - name: Build Debug APK
         working-directory: android
-        run: gradle assembleDebug
+        run: ./gradlew assembleDebug --stacktrace --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

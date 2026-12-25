@@ -1,4 +1,3 @@
-<!-- ===== ЧАСТЬ 1/4: head + style (начало) ===== -->
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -34,6 +33,7 @@
   @keyframes floatBg { 0%,100%{transform:translate(0,0) scale(1)} 33% {transform:translate(3%,-3%) scale(1.05)} 66%{transform:translate(-3%,3%) scale(0.95)} }
   #wallpaperLayer { position:fixed; inset:0; z-index:-1; background-size:cover; background-position:center; background-repeat:no-repeat; transition:opacity 0.4s var(--ease), filter 0.4s var(--ease); display:none; }
   #wallpaperLayer.show { display:block; }
+
   /* THEMES */
   body.theme-light { --bg-1:#eef2ff; --glass:rgba(255,255,255,0.55); --glass-border:rgba(0,0,0,0.08); --text:#1a0b2e; --muted:rgba(0,0,0,0.5); }
   body.theme-light::before { background: radial-gradient(circle at 20% 30%, rgba(139,92,246,0.15), transparent 40%), radial-gradient(circle at 80% 70%, rgba(217,70,239,0.15), transparent 40%), radial-gradient(circle at 50% 50%, rgba(99,102,241,0.1), transparent 50%); }
@@ -50,7 +50,7 @@
   body.theme-contrast { --bg-1:#000; --text:#fff; --muted:#fff; --glass:rgba(255,255,255,0.15); --glass-border:#fff; --accent:#ffff00; --accent-2:#00ffff; }
   body.theme-contrast::before { display:none; }
   body.theme-ocean { --bg-1:#031a2e; --bg-grad-1:rgba(14,165,233,0.4); --bg-grad-2:rgba(6,182,212,0.3); --bg-grad-3:rgba(59,130,246,0.3); --accent:#0ea5e9; --accent-2:#22d3ee; }
- <!-- ===== ЧАСТЬ 2/4: style (продолжение) ===== -->
+
   /* OPTIMIZATION */
   body.opt-on .app, body.opt-on .tab, body.opt-on .brand, body.opt-on .weather, body.opt-on .battery, body.opt-on #settingsBtn, body.opt-on #fab, body.opt-on .menu-btn, body.opt-on .profile-btn { will-change:transform, opacity; transform:translate3d(0,0,0); backface-visibility:hidden; }
   body.opt-on #grid { will-change:scroll-position; }
@@ -69,6 +69,7 @@
   body.opt-limit-anim * { transition-property:transform, opacity !important; }
   body.opt-limit-anim .app, body.opt-limit-anim .settings-item, body.opt-limit-anim .dropdown-option { animation:none !important; }
   body.opt-on #musicVis { display:none !important; }
+
   /* FPS BOOST */
   body.fps-boost .app, body.fps-boost .tab, body.fps-boost .brand, body.fps-boost .weather, body.fps-boost .battery, body.fps-boost #settingsBtn, body.fps-boost #fab, body.fps-boost .menu-btn, body.fps-boost .profile-btn { will-change:transform, opacity; transform:translate3d(0,0,0); backface-visibility:hidden; }
   body.fps-boost #grid { contain:layout style; will-change:scroll-position; }
@@ -80,6 +81,7 @@
   body.fps-boost .particle, body.fps-boost #seasonLayer { will-change:auto; }
   body.fps-boost::before { animation:none !important; }
   body.fps-boost.lg-on .modal-bg, body.fps-boost.lg-on .dropdown-overlay, body.fps-boost.lg-on #musicOverlay, body.fps-boost.lg-on #notesOverlay, body.fps-boost.lg-on #calcOverlay, body.fps-boost.lg-on #profileOverlay, body.fps-boost.lg-on #menuOverlay, body.fps-boost.lg-on #folderOverlay, body.fps-boost.lg-on #clockOverlay { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; background:rgba(10,5,20,0.85) !important; }
+
   /* LIQUID GLASS */
   body.lg-on .brand, body.lg-on .weather, body.lg-on .battery, body.lg-on #search, body.lg-on .tab, body.lg-on .modal, body.lg-on .dropdown-sheet, body.lg-on .settings-item, body.lg-on .slider-row, body.lg-on .dropdown-option, body.lg-on #toast, body.lg-on #settingsBtn, body.lg-on .music-mini, body.lg-on .music-panel, body.lg-on .notes-panel, body.lg-on .calc-panel, body.lg-on .folder-panel, body.lg-on .profile-panel, body.lg-on .menu-panel, body.lg-on .clock-panel { background:var(--lg-tint); backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness)); -webkit-backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-saturate)) brightness(var(--lg-brightness)); border:1px solid rgba(255,255,255,var(--lg-border-opacity)); box-shadow:var(--lg-shadow), inset 0 1px 0 rgba(255,255,255,var(--lg-highlight)), 0 0 var(--lg-glow) var(--lg-glow-color); border-radius:var(--lg-radius); }
   body.lg-on #search { border-radius:14px; }
@@ -94,10 +96,11 @@
   body.lg-light.lg-on .app-icon::before { display:block; background:linear-gradient(180deg, rgba(255,255,255,0.25), transparent 60%); }
   body.lg-light.lg-on .modal, body.lg-light.lg-on .dropdown-sheet, body.lg-light.lg-on .music-panel, body.lg-light.lg-on .notes-panel, body.lg-light.lg-on .calc-panel, body.lg-light.lg-on .clock-panel { backdrop-filter:blur(20px) saturate(160%); -webkit-backdrop-filter:blur(20px) saturate(160%); }
   body.lg-light.lg-on .settings-item, body.lg-light.lg-on .slider-row, body.lg-light.lg-on .dropdown-option { background:rgba(255,255,255,0.05); backdrop-filter:none; -webkit-backdrop-filter:none; }
-  /* LOADER */
+
+  /* LOADER (ИСПРАВЛЕНО: круг больше не растягивается, скрывается принудительно) */
   #loader { position:fixed; inset:0; z-index:99999; background:linear-gradient(135deg, #150826 0%, #1e0d3a 50%, #2a1a45 100%); display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; transition:opacity 0.8s cubic-bezier(0.4,0,0.2,1), transform 0.8s cubic-bezier(0.4,0,0.2,1), visibility 0.8s; }
-  #loader.hide { opacity:0; transform:scale(1.15); visibility:hidden; pointer-events:none; }
-  #loader .loader-glow { position:absolute; width:600px; height:600px; border-radius:50%; background:radial-gradient(circle, rgba(139,92,246,0.35), transparent 60%); animation:loaderGlow 4s ease-in-out infinite; pointer-events:none; }
+  #loader.hide { opacity:0; transform:scale(1.15); visibility:hidden; pointer-events:none; display:none !important; }
+  #loader .loader-glow { position:absolute; width:400px; height:400px; max-width:80vw; max-height:80vw; border-radius:50%; background:radial-gradient(circle, rgba(139,92,246,0.35), transparent 60%); animation:loaderGlow 4s ease-in-out infinite; pointer-events:none; }
   @keyframes loaderGlow { 0%,100%{transform:scale(1); opacity:0.6} 50% {transform:scale(1.3); opacity:1} }
   #loader .loader-orb { position:relative; width:96px; height:96px; border-radius:50%; background:linear-gradient(135deg, #8b5cf6, #d946ef); display:flex; align-items:center; justify-content:center; font-size:40px; font-weight:700; color:#fff; box-shadow:0 0 60px rgba(139,92,246,0.7), 0 0 120px rgba(217,70,239,0.4), inset 0 -6px 20px rgba(0,0,0,0.3), inset 0 6px 20px rgba(255,255,255,0.3); animation:orbPulse 2.4s ease-in-out infinite; z-index:2; }
   @keyframes orbPulse { 0%,100%{transform:scale(1) rotate(0deg); box-shadow:0 0 60px rgba(139,92,246,0.7), 0 0 120px rgba(217,70,239,0.4)} 50%{transform:scale(1.08) rotate(5deg); box-shadow:0 0 80px rgba(139,92,246,0.9), 0 0 160px rgba(217,70,239,0.6)} }
@@ -115,8 +118,7 @@
   #loader .loader-dots span:nth-child(2) { animation-delay:0.2s; }
   #loader .loader-dots span:nth-child(3) { animation-delay:0.4s; }
   @keyframes dotPulse { 0%,100%{opacity:0.3; transform:scale(0.8)} 50%{opacity:1; transform:scale(1.2); background:#d946ef} }
- <!-- ===== ЧАСТЬ 2/4 (продолжение): style (конец) ===== -->
-  /* APP OPEN OVERLAY */
+   /* APP OPEN OVERLAY */
   #appOpenOverlay { position:fixed; inset:0; z-index:9998; display:none; align-items:center; justify-content:center; background:rgba(10,5,20,0); transition:background 0.45s cubic-bezier(0.4,0,0.2,1); pointer-events:none; }
   #appOpenOverlay.show { display:flex; background:rgba(10,5,20,0.85); }
   #appOpenOverlay .open-card { display:flex; flex-direction:column; align-items:center; gap:16px; transform:scale(0.6) translateY(40px); opacity:0; transition:transform 0.55s cubic-bezier(0.34,1.56,0.64,1), opacity 0.4s cubic-bezier(0.4,0,0.2,1); }
@@ -128,11 +130,13 @@
   #appOpenOverlay .open-hint { font-size:11px; color:rgba(255,255,255,0.5); letter-spacing:1px; text-transform:uppercase; }
   #appOpenOverlay .open-ring { position:absolute; width:140px; height:140px; border-radius:50%; border:2px solid rgba(139,92,246,0.5); border-top-color:rgba(217,70,239,0.9); animation:openRing 0.9s linear infinite; pointer-events:none; }
   @keyframes openRing { to{transform:rotate(360deg)} }
+
   /* FPS */
   #fpsMonitor { position:fixed; top:8px; right:8px; z-index:9999; padding:3px 8px; border-radius:8px; background:rgba(0,0,0,0.6); color:#4ade80; font-family:monospace; font-size:10px; font-weight:600; display:none; pointer-events:none; border:1px solid rgba(255,255,255,0.15); }
   #fpsMonitor.show { display:block; }
   #fpsMonitor.low { color:#f87171; }
   #fpsMonitor.med { color:#facc15; }
+
   /* SEASONS */
   #seasonLayer { position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden; display:none; }
   #seasonLayer.show { display:block; }
@@ -160,8 +164,9 @@
   .season-snow-big { position:absolute; font-size:24px; animation:snowflakeBig linear infinite; pointer-events:none; filter:drop-shadow(0 0 4px rgba(255,255,255,0.8)); }
   .season-confetti { position:absolute; width:8px; height:8px; border-radius:2px; animation:fall linear infinite; pointer-events:none; }
   .season-rainbow-bar { position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, #ff0080, #ff8c00, #ffd700, #00ff80, #00bfff, #8b5cf6, #ff0080); background-size:200% 100%; animation:rainbowMove 4s linear infinite; pointer-events:none; }
-  .season-wind { position:absolute; width:100px; height:2px; background:linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); animation:fallSlow linear infinite; pointer-events:none; border-radius:2px; }
+  .season-wind { position:absolute; width:100px; height:2px; background:linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); animation:fall linear infinite; pointer-events:none; border-radius:2px; }
   .season-ice { position:absolute; width:12px; height:12px; background:linear-gradient(135deg, rgba(191,219,254,0.8), rgba(147,197,253,0.4)); clip-path:polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); animation:fall linear infinite; pointer-events:none; filter:drop-shadow(0 0 4px rgba(191,219,254,0.6)); }
+
   .brand { position:fixed; top:14px; left:50%; transform:translateX(-50%); font-size:13px; font-weight:600; z-index:60; padding:5px 13px; border-radius:20px; background:rgba(255,255,255,0.08); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:1px solid rgba(255,255,255,0.14); box-shadow:0 2px 12px rgba(0,0,0,0.25); color:var(--text); display:flex; align-items:center; gap:6px; animation:brandIn 1s var(--ease-bounce) both; }
   @keyframes brandIn { from{opacity:0; transform:translateX(-50%) translateY(-30px) scale(0.5)} to{opacity:1; transform:translateX(-50%) translateY(0) scale(1)} }
   .brand .dot { width:6px; height:6px; border-radius:50%; background:var(--accent); box-shadow:0 0 8px var(--accent); transition:background 0.4s var(--ease), box-shadow 0.4s var(--ease); }
@@ -234,13 +239,14 @@
   .app.drag-placeholder { opacity:0.25; transform:scale(0.9) !important; animation:none !important; transition:all 0.4s var(--ease); }
   .app.drag-placeholder .app-icon { border:2px dashed rgba(139,92,246,0.6); background:rgba(139,92,246,0.15) !important; }
   .app.drag-target .app-icon { border:2px solid var(--success) !important; box-shadow:0 0 20px rgba(74,222,128,0.6) !important; }
-  #fab { position:fixed; bottom:22px; right:22px; width:52px; height:52px; border-radius:50%; background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#fff; border:none; font-size:26px; font-weight:300; cursor:pointer; box-shadow:0 6px 20px rgba(139,92,246,0.5); z-index:50; display:flex; align-items:center; justify-content:center; line-height:1; transition:all 0.35s var(--ease-bounce); animation:fabIn 0.9s var(--ease-bounce) 0.6s both; }
+
+  #fab { position:fixed; bottom:22px; right:22px; width:52px; height:52px; border-radius:50%; background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#fff; border:none; font-size:26px; font-weight:300; cursor:pointer; box-shadow:0 6px 20px rgba(139,92,246,0.5); z-index:50; display:flex; align-items:center; justify-content:center; line-height:1; transition:all 0.35s var(--ease-bounce); animation:fabIn 0.9s var(--ease-bounce) 0.6s both; pointer-events:auto !important; touch-action:manipulation; }
   @keyframes fabIn { 0%{opacity:0; transform:scale(0) rotate(-180deg)} 100%{opacity:1; transform:scale(1) rotate(0deg)} }
   #fab:active { transform:scale(0.9) rotate(90deg); }
-  #settingsBtn { position:fixed; bottom:22px; left:22px; width:48px; height:48px; border-radius:50%; background:var(--glass); backdrop-filter:blur(16px) saturate(160%); -webkit-backdrop-filter:blur(16px) saturate(160%); border:1px solid var(--glass-border); color:var(--text); font-size:20px; cursor:pointer; z-index:50; box-shadow:0 4px 16px rgba(0,0,0,0.3); display:flex; align-items:center; justify-content:center; transition:all 0.35s var(--ease-bounce); animation:fabIn 0.9s var(--ease-bounce) 0.7s both; }
+  #settingsBtn { position:fixed; bottom:22px; left:22px; width:48px; height:48px; border-radius:50%; background:var(--glass); backdrop-filter:blur(16px) saturate(160%); -webkit-backdrop-filter:blur(16px) saturate(160%); border:1px solid var(--glass-border); color:var(--text); font-size:20px; cursor:pointer; z-index:50; box-shadow:0 4px 16px rgba(0,0,0,0.3); display:flex; align-items:center; justify-content:center; transition:all 0.35s var(--ease-bounce); animation:fabIn 0.9s var(--ease-bounce) 0.7s both; pointer-events:auto !important; touch-action:manipulation; }
   #settingsBtn:active { transform:scale(0.9) rotate(180deg); }
   #settingsBtn:hover { transform:rotate(90deg) scale(1.1); }
-  .menu-btn, .profile-btn { position:fixed; bottom:22px; width:48px; height:48px; border-radius:50%; background:var(--glass); backdrop-filter:blur(16px) saturate(160%); -webkit-backdrop-filter:blur(16px) saturate(160%); border:1px solid var(--glass-border); color:var(--text); font-size:20px; cursor:pointer; z-index:50; box-shadow:0 4px 16px rgba(0,0,0,0.3); display:flex; align-items:center; justify-content:center; transition:all 0.35s var(--ease-bounce); animation:fabIn 0.9s var(--ease-bounce) both; }
+  .menu-btn, .profile-btn { position:fixed; bottom:22px; width:48px; height:48px; border-radius:50%; background:var(--glass); backdrop-filter:blur(16px) saturate(160%); -webkit-backdrop-filter:blur(16px) saturate(160%); border:1px solid var(--glass-border); color:var(--text); font-size:20px; cursor:pointer; z-index:50; box-shadow:0 4px 16px rgba(0,0,0,0.3); display:flex; align-items:center; justify-content:center; transition:all 0.35s var(--ease-bounce); animation:fabIn 0.9s var(--ease-bounce) both; pointer-events:auto !important; touch-action:manipulation; }
   .menu-btn { left:82px; animation-delay:0.8s; }
   .profile-btn { left:142px; animation-delay:0.9s; }
   .menu-btn:active, .profile-btn:active { transform:scale(0.9); }
@@ -248,9 +254,9 @@
   .profile-btn .avatar-mini { width:100%; height:100%; border-radius:50%; object-fit:cover; display:block; }
   .profile-btn .profile-dot { position:absolute; bottom:0; right:0; width:12px; height:12px; border-radius:50%; background:var(--success); border:2px solid var(--bg-1); display:none; }
   .profile-btn.logged .profile-dot { display:block; }
- <!-- ===== ЧАСТЬ 2/4 (продолжение 2): style (конец) ===== -->
+
   #menuOverlay { position:fixed; inset:0; z-index:9996; background:rgba(10,5,20,0.55); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); display:none; align-items:flex-end; justify-content:center; padding:0; }
-  #menuOverlay.show { display:flex; animation:overlayFadeIn 0.25s var(--ease); }
+  #menuOverlay.show { display:flex !important; animation:overlayFadeIn 0.25s var(--ease); }
   #menuOverlay.closing { animation:overlayFadeOut 0.2s var(--ease) forwards; }
   .menu-panel { width:100%; max-width:440px; background:rgba(22,10,42,0.97); border:1px solid rgba(255,255,255,0.1); border-bottom:none; border-radius:24px 24px 0 0; padding:18px 16px 26px; color:var(--text); box-shadow:0 -16px 48px rgba(0,0,0,0.5); display:flex; flex-direction:column; animation:sheetUp 0.35s var(--ease-bounce); }
   .menu-panel h3 { font-size:16px; font-weight:600; text-align:center; margin-bottom:14px; letter-spacing:0.3px; }
@@ -273,7 +279,7 @@
   .menu-item .menu-sub { font-size:11px; color:var(--muted); margin-top:2px; font-weight:400; }
   .menu-item .menu-arrow { color:var(--muted); font-size:16px; transition:transform 0.2s var(--ease); }
   .menu-item:hover .menu-arrow { transform:translateX(4px); color:var(--accent); }
-  /* overlay fade */
+
   @keyframes overlayFadeIn { from{opacity:0; backdrop-filter:blur(0px)} to{opacity:1; backdrop-filter:blur(18px) saturate(140%)} }
   @keyframes overlayFadeOut { from{opacity:1} to{opacity:0} }
   @keyframes sheetUp { 0%{transform:translateY(100%) scale(0.85); opacity:0} 100% {transform:translateY(0) scale(1); opacity:1} }
@@ -282,9 +288,9 @@
   @keyframes panelOut { 0%{opacity:1; transform:scale(1) translateY(0)} 100%{opacity:0; transform:scale(0.5) translateY(60px) rotate(2deg)} }
   @keyframes optIn { 0%{opacity:0; transform:translateX(-40px) scale(0.9)} 60%{opacity:1; transform:translateX(8px) scale(1.03)} 100%{opacity:1; transform:translateX(0) scale(1)} }
   @keyframes settingIn { 0%{opacity:0; transform:translateX(-30px) scale(0.9)} 60% {opacity:1; transform:translateX(5px) scale(1.02)} 100%{opacity:1; transform:translateX(0) scale(1)} }
-  /* MODALS shared */
+
   #musicOverlay, #notesOverlay, #calcOverlay, #profileOverlay, #folderOverlay, #clockOverlay { position:fixed; inset:0; z-index:9996; background:rgba(10,5,20,0.6); backdrop-filter:blur(18px) saturate(140%); -webkit-backdrop-filter:blur(18px) saturate(140%); display:none; align-items:center; justify-content:center; padding:16px; }
-  #musicOverlay.show, #notesOverlay.show, #calcOverlay.show, #profileOverlay.show, #folderOverlay.show, #clockOverlay.show { display:flex; animation:overlayFadeIn 0.3s var(--ease); }
+  #musicOverlay.show, #notesOverlay.show, #calcOverlay.show, #profileOverlay.show, #folderOverlay.show, #clockOverlay.show { display:flex !important; animation:overlayFadeIn 0.3s var(--ease); }
   #musicOverlay.closing, #notesOverlay.closing, #calcOverlay.closing, #profileOverlay.closing, #folderOverlay.closing, #clockOverlay.closing { animation:overlayFadeOut 0.25s var(--ease) forwards; }
   .music-panel, .notes-panel, .calc-panel, .profile-panel, .folder-panel, .clock-panel { width:100%; max-width:440px; max-height:88vh; background:rgba(22,10,42,0.97); border:1px solid rgba(255,255,255,0.1); border-radius:22px; padding:18px; color:var(--text); box-shadow:0 20px 60px rgba(0,0,0,0.5); display:flex; flex-direction:column; overflow:hidden; animation:panelIn 0.4s var(--ease-bounce); }
   .notes-panel, .calc-panel, .clock-panel { overflow-y:auto; }
@@ -301,6 +307,7 @@
   #saveBtn:active { transform:scale(0.95); }
   #cancelBtn { background:rgba(255,255,255,0.08); border:1px solid var(--glass-border); color:var(--text); }
   #cancelBtn:hover { transform:translateY(-2px); }
+
   /* MUSIC */
   .music-url-row { display:flex; gap:6px; margin-bottom:10px; }
   .music-url-input { flex:1; padding:10px 12px; background:rgba(255,255,255,0.07); border:1px solid var(--glass-border); border-radius:10px; color:var(--text); font-size:12px; font-family:inherit; outline:none; min-width:0; }
@@ -383,6 +390,7 @@
   .music-mini-progress { height:2px; background:rgba(255,255,255,0.1); border-radius:1px; margin-top:4px; overflow:hidden; }
   .music-mini-progress-fill { height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--accent-2)); transition:width 0.1s linear; }
   .music-mini-btn { width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,0.08); border:1px solid var(--glass-border); color:var(--text); font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+
   /* NOTES */
   .notes-quick-add { display:flex; gap:6px; margin-bottom:10px; }
   .notes-quick-input { flex:1; padding:9px 11px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:9px; color:var(--text); font-size:13px; font-family:inherit; outline:none; min-width:0; }
@@ -419,8 +427,10 @@
   .note-action-btn { width:24px; height:24px; border-radius:6px; background:transparent; border:none; color:var(--muted); font-size:12px; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
   .note-action-btn:hover { background:rgba(255,255,255,0.1); color:var(--text); }
   .note-action-btn.del:hover { color:#f87171; background:rgba(248,113,113,0.15); }
- <!-- ===== ЧАСТЬ 2/4 (окончание): style end + body ===== -->
-  /* CALCULATOR */
+  .note-subtask { display:flex; align-items:center; gap:6px; font-size:12px; margin-top:3px; }
+  .note-subtask.done span { text-decoration:line-through; opacity:0.5; }
+
+  /* CALC */
   .calc-tabs { display:flex; gap:6px; margin-bottom:12px; }
   .calc-tab { flex:1; padding:8px 10px; border-radius:10px; background:rgba(255,255,255,0.06); border:1px solid var(--glass-border); color:var(--text); font-size:12px; font-weight:500; cursor:pointer; font-family:inherit; }
   .calc-tab.active { background:linear-gradient(135deg, var(--accent), var(--accent-2)); border-color:transparent; color:#fff; }
@@ -450,7 +460,7 @@
   .calc-conv-row select, .calc-conv-row input { flex:1; padding:10px; border-radius:10px; background:rgba(255,255,255,0.07); border:1px solid var(--glass-border); color:var(--text); font-size:13px; font-family:inherit; outline:none; }
   .calc-conv-result { padding:14px; background:rgba(139,92,246,0.15); border-radius:12px; text-align:center; font-size:18px; font-weight:600; font-family:monospace; }
 
-  /* CLOCK / TIMER */
+  /* CLOCK */
   .clock-tabs { display:flex; gap:6px; margin-bottom:12px; }
   .clock-tab { flex:1; padding:8px; border-radius:10px; background:rgba(255,255,255,0.06); border:1px solid var(--glass-border); color:var(--text); font-size:12px; font-weight:500; cursor:pointer; font-family:inherit; }
   .clock-tab.active { background:linear-gradient(135deg, var(--accent), var(--accent-2)); border-color:transparent; color:#fff; }
@@ -521,8 +531,6 @@
   .font-option.active { border-color:var(--accent); background:rgba(139,92,246,0.15); }
   .font-option .check { color:var(--accent); opacity:0; }
   .font-option.active .check { opacity:1; }
-
-  /* CUSTOM ICON */
   .custom-icon-btn { padding:8px 12px; border-radius:10px; background:rgba(139,92,246,0.15); border:1px solid rgba(139,92,246,0.4); color:#c4b5fd; font-size:11px; font-weight:600; cursor:pointer; font-family:inherit; margin-bottom:10px; width:100%; }
   .custom-icon-btn:hover { background:rgba(139,92,246,0.3); }
 
@@ -586,7 +594,7 @@
   #installBtn { position:fixed; bottom:80px; right:22px; padding:10px 16px; border-radius:24px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#fff; border:none; font-size:12px; font-weight:600; font-family:inherit; cursor:pointer; z-index:49; display:none; box-shadow:0 6px 20px rgba(139,92,246,0.5); align-items:center; gap:6px; }
   #installBtn.show { display:flex; }
 
-  /* TABLET LAYOUT */
+  /* TABLET */
   @media (min-width: 900px) {
     :root { --grid-cols: 8; }
     .brand { top:16px; font-size:14px; padding:6px 16px; }
@@ -721,9 +729,7 @@
     <div class="modal-buttons"><button id="menuCloseBtn" style="background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);color:var(--text);">Закрыть</button></div>
   </div>
 </div>
-<!-- ===== ЧАСТЬ 2/4 (финал body): остальные панели ===== -->
 
-<!-- ПРОФИЛЬ (обновлён: Email/Пароль + Google + Гость + сброс пароля) -->
 <div id="profileOverlay">
   <div class="profile-panel">
     <div class="profile-header"><h2>Профиль</h2><button class="close-x" id="closeProfile">✕</button></div>
@@ -738,7 +744,6 @@
     </div>
     <div class="profile-guest-hint" id="profileGuestHint">Войдите через Gmail, Email или заполните поля вручную.</div>
 
-    <!-- Email / Password -->
     <div class="profile-fields" id="emailAuthFields" style="margin-bottom:12px;">
       <div class="profile-field"><label>Email</label><input type="email" id="authEmail" placeholder="you@example.com" autocomplete="email" /></div>
       <div class="profile-field"><label>Пароль</label><input type="password" id="authPassword" placeholder="минимум 6 символов" autocomplete="current-password" /></div>
@@ -776,7 +781,6 @@
   </div>
 </div>
 
-<!-- МУЗЫКА -->
 <div id="musicOverlay">
   <div class="music-panel">
     <div class="music-header"><h2>Музыка</h2></div>
@@ -818,7 +822,6 @@
   </div>
 </div>
 
-<!-- ЗАМЕТКИ -->
 <div id="notesOverlay">
   <div class="notes-panel">
     <div class="notes-header"><h2>Заметки</h2></div>
@@ -837,7 +840,6 @@
   </div>
 </div>
 
-<!-- КАЛЬКУЛЯТОР -->
 <div id="calcOverlay">
   <div class="calc-panel">
     <div class="calc-header"><h2>Калькулятор</h2><button class="close-x" id="calcCloseBtn">✕</button></div>
@@ -870,7 +872,6 @@
   </div>
 </div>
 
-<!-- ЧАСЫ / ТАЙМЕР -->
 <div id="clockOverlay">
   <div class="clock-panel">
     <div class="profile-header"><h2>Секундомер / Таймер</h2><button class="close-x" id="closeClock">✕</button></div>
@@ -911,7 +912,6 @@
   </div>
 </div>
 
-<!-- ПАПКИ -->
 <div id="folderOverlay">
   <div class="folder-panel">
     <div class="profile-header"><h3 id="folderPanelTitle">Папка</h3><button class="close-x" id="closeFolder">✕</button></div>
@@ -949,7 +949,7 @@ var PROFILE_KEY = 'fly-launcher-profile-v21';
 var CUSTOM_FONTS_KEY = 'fly-custom-fonts-v21';
 var NOTES_KEY = 'fly-notes-v21';
 var CALC_KEY = 'fly-calc-history-v21';
-var AVATAR_DEFAULT = 'icon.svg'; // путь к иконке по умолчанию (Email-аккаунты)
+var AVATAR_DEFAULT = 'icon.svg'; // иконка для Email/гостя
 
 var apps = []; var folders = []; var activeCat = 'Все'; var jiggleMode = false;
 var activePopup = null; var activeDropdown = null; var isTablet = false;
@@ -1090,7 +1090,7 @@ setInterval(updateClock, 1000); updateClock();
 // BATTERY
 function initBattery() { if (!navigator.getBattery) { var bt = document.getElementById('batteryText'); if (bt) bt.textContent = '—'; return; } navigator.getBattery().then(function(b) { function upd() { var pct = Math.round(b.level * 100); var el = document.getElementById('batteryText'); if (el) el.textContent = pct + '%'; var f = document.getElementById('batteryFill'); if (f) { f.style.width = pct + '%'; f.style.background = b.charging ? '#4ade80' : (pct < 20 ? '#f87171' : 'var(--success)'); } } upd(); b.addEventListener('levelchange', upd); b.addEventListener('chargingchange', upd); }).catch(function(){}); }
 
-// WEATHER (демо, без API-ключа)
+// WEATHER (демо)
 function initWeather() { var el = document.getElementById('weather'); if (el) el.textContent = '🌤 ...'; }
 
 // SEASONS
@@ -1114,7 +1114,7 @@ function renderSeason() {
   if (settings.seasonRainbow) { any = true; var rb = document.createElement('div'); rb.className = 'season-rainbow-bar'; layer.appendChild(rb); }
   if (any) layer.classList.add('show');
 }
- <!-- ===== ЧАСТЬ 3/4 (продолжение): логика лаунчера + Firebase Auth ===== -->
+
 // TABS
 function renderTabs() {
   var tabs = document.getElementById('tabs'); if (!tabs) return;
@@ -1359,14 +1359,48 @@ function openDropdown(title, options, currentValue, onSelect) { if (!dropdownOve
 function closeDropdown() { if (!dropdownOverlay) return; dropdownOverlay.classList.add('closing'); setTimeout(function() { dropdownOverlay.classList.remove('show','closing'); activeDropdown = null; }, 320); }
 dropdownOverlay.onclick = function(e) { if (e.target === dropdownOverlay) closeDropdown(); };
 
-// MENU
-document.getElementById('menuBtn').onclick = function() { var o = document.getElementById('menuOverlay'); o.classList.remove('closing'); o.classList.add('show'); sfx('click'); };
-document.getElementById('menuCloseBtn').onclick = function() { var o = document.getElementById('menuOverlay'); o.classList.add('closing'); setTimeout(function() { o.classList.remove('show','closing'); }, 250); sfx('click'); };
-document.getElementById('menuOverlay').onclick = function(e) { if (e.target === this) { this.classList.add('closing'); var o = this; setTimeout(function() { o.classList.remove('show','closing'); }, 250); } };
-document.getElementById('menuMusic').onclick = function() { document.getElementById('menuOverlay').classList.remove('show'); var o = document.getElementById('musicOverlay'); o.classList.remove('closing'); o.classList.add('show'); renderMusicList(); sfx('click'); };
-document.getElementById('menuNotes').onclick = function() { document.getElementById('menuOverlay').classList.remove('show'); var o = document.getElementById('notesOverlay'); o.classList.remove('closing'); o.classList.add('show'); renderNotes(); sfx('click'); };
-document.getElementById('menuCalc').onclick = function() { document.getElementById('menuOverlay').classList.remove('show'); var o = document.getElementById('calcOverlay'); o.classList.remove('closing'); o.classList.add('show'); renderCalcGrid(); renderCalcHistory(); sfx('click'); };
-document.getElementById('menuClock').onclick = function() { document.getElementById('menuOverlay').classList.remove('show'); var o = document.getElementById('clockOverlay'); o.classList.remove('closing'); o.classList.add('show'); sfx('click'); };
+// SAFE BIND (исправление: меню/профиль работают даже при ошибках в других блоках)
+function safeBind(id, fn) {
+  var el = document.getElementById(id);
+  if (el) el.onclick = fn;
+  else console.warn('FlyLauncher: элемент не найден:', id);
+}
+
+// MENU (исправлено)
+safeBind('menuBtn', function() {
+  var o = document.getElementById('menuOverlay');
+  if (o) { o.classList.remove('closing'); o.classList.add('show'); sfx('click'); }
+});
+safeBind('menuCloseBtn', function() {
+  var o = document.getElementById('menuOverlay'); if (!o) return;
+  o.classList.add('closing'); setTimeout(function(){ o.classList.remove('show','closing'); }, 250); sfx('click');
+});
+var menuOverlayEl = document.getElementById('menuOverlay');
+if (menuOverlayEl) menuOverlayEl.onclick = function(e) { if (e.target === this) { this.classList.add('closing'); var o = this; setTimeout(function(){ o.classList.remove('show','closing'); }, 250); } };
+safeBind('menuMusic', function() {
+  var m = document.getElementById('menuOverlay'); if (m) m.classList.remove('show');
+  var o = document.getElementById('musicOverlay');
+  if (o) { o.classList.remove('closing'); o.classList.add('show'); renderMusicList(); }
+  sfx('click');
+});
+safeBind('menuNotes', function() {
+  var m = document.getElementById('menuOverlay'); if (m) m.classList.remove('show');
+  var o = document.getElementById('notesOverlay');
+  if (o) { o.classList.remove('closing'); o.classList.add('show'); renderNotes(); }
+  sfx('click');
+});
+safeBind('menuCalc', function() {
+  var m = document.getElementById('menuOverlay'); if (m) m.classList.remove('show');
+  var o = document.getElementById('calcOverlay');
+  if (o) { o.classList.remove('closing'); o.classList.add('show'); renderCalcGrid(); renderCalcHistory(); }
+  sfx('click');
+});
+safeBind('menuClock', function() {
+  var m = document.getElementById('menuOverlay'); if (m) m.classList.remove('show');
+  var o = document.getElementById('clockOverlay');
+  if (o) { o.classList.remove('closing'); o.classList.add('show'); }
+  sfx('click');
+});
 
 // STOPWATCH / TIMER
 var swRunning = false, swStartTime = 0, swElapsed = 0, swLaps = [], swTimer = null;
@@ -1393,44 +1427,56 @@ var profile = { firstName:'', lastName:'', prefix:'', nickname:'', status:'', av
 function loadProfile() { try { var raw = localStorage.getItem(PROFILE_KEY); if (raw) { var p = JSON.parse(raw); for (var k in p) profile[k] = p[k]; } } catch (e) {} renderProfileUI(); if (firebaseReady && currentUser) loadProfileFromFirebase(currentUser); }
 function saveProfile() { try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch (e) {} }
 function renderProfileUI() {
-  var nameParts = [];
-  if (profile.prefix) { var prefixMap = { mr:'Mr.', ms:'Ms.', dr:'Dr.', prof:'Prof.', lord:'Lord', king:'King' }; nameParts.push(prefixMap[profile.prefix] || profile.prefix); }
-  if (profile.firstName) nameParts.push(profile.firstName);
-  if (profile.lastName) nameParts.push(profile.lastName);
-  var displayName = nameParts.join(' ') || 'Гость';
-  var displayNick = profile.nickname ? (profile.nickname.indexOf('@') === 0 ? profile.nickname : '@' + profile.nickname) : (profile.uid ? '@user' + String(profile.uid).slice(-4) : '@guest');
-  document.getElementById('profileNameDisplay').textContent = displayName;
-  document.getElementById('profileNickDisplay').textContent = displayNick;
-  document.getElementById('profileStatusDisplay').textContent = profile.status || '';
-  var av = profile.avatar || (currentUser && currentUser.photoURL) || AVATAR_DEFAULT;
-  document.getElementById('profileAvatar').innerHTML = '<img src="' + av + '" onerror="this.parentElement.innerHTML=\'<span id=profileAvatarText>👤</span><div class=avatar-edit>✎</div>\'">' + '<div class="avatar-edit">✎</div>';
-  document.getElementById('profFirstName').value = profile.firstName || '';
-  document.getElementById('profLastName').value = profile.lastName || '';
-  document.getElementById('profPrefix').value = profile.prefix || '';
-  document.getElementById('profNickname').value = profile.nickname || '';
-  document.getElementById('profStatus').value = profile.status || '';
-  var pbtn = document.getElementById('profileBtn');
-  if (pbtn) {
-    pbtn.classList.toggle('logged', !!currentUser);
-    if (profile.avatar) pbtn.innerHTML = '<img class="avatar-mini" src="' + profile.avatar + '"><span class="profile-dot"></span>';
-    else if (profile.firstName) pbtn.innerHTML = '<span style="font-size:16px;font-weight:600;color:#fff;">' + profile.firstName[0].toUpperCase() + '</span><span class="profile-dot"></span>';
-    else pbtn.innerHTML = '👤<span class="profile-dot"></span>';
-  }
-  var logoutBtn = document.getElementById('profileLogoutBtn'); if (logoutBtn) logoutBtn.style.display = currentUser || profile.uid ? 'block' : 'none';
-  var guestHint = document.getElementById('profileGuestHint'); if (guestHint) guestHint.style.display = currentUser ? 'none' : 'block';
-  var googleBtn = document.getElementById('profileGoogleBtn'); if (googleBtn) googleBtn.style.display = currentUser ? 'none' : 'flex';
-  var anonBtn = document.getElementById('profileAnonBtn'); if (anonBtn) anonBtn.style.display = currentUser ? 'none' : 'flex';
-  var emailFields = document.getElementById('emailAuthFields'); if (emailFields) emailFields.style.display = currentUser ? 'none' : 'block';
-  var loginBtn = document.getElementById('profileLoginEmailBtn'); if (loginBtn) loginBtn.style.display = currentUser ? 'none' : 'block';
-  var regBtn = document.getElementById('profileRegisterEmailBtn'); if (regBtn) regBtn.style.display = currentUser ? 'none' : 'block';
-  var resetBtn = document.getElementById('profileResetBtn'); if (resetBtn) resetBtn.style.display = currentUser ? 'none' : 'block';
+  try {
+    var nameParts = [];
+    if (profile.prefix) { var prefixMap = { mr:'Mr.', ms:'Ms.', dr:'Dr.', prof:'Prof.', lord:'Lord', king:'King' }; nameParts.push(prefixMap[profile.prefix] || profile.prefix); }
+    if (profile.firstName) nameParts.push(profile.firstName);
+    if (profile.lastName) nameParts.push(profile.lastName);
+    var displayName = nameParts.join(' ') || 'Гость';
+    var displayNick = profile.nickname ? (profile.nickname.indexOf('@') === 0 ? profile.nickname : '@' + profile.nickname) : (profile.uid ? '@user' + String(profile.uid).slice(-4) : '@guest');
+    var nEl = document.getElementById('profileNameDisplay'); if (nEl) nEl.textContent = displayName;
+    var nickEl = document.getElementById('profileNickDisplay'); if (nickEl) nickEl.textContent = displayNick;
+    var stEl = document.getElementById('profileStatusDisplay'); if (stEl) stEl.textContent = profile.status || '';
+    var avEl = document.getElementById('profileAvatar');
+    if (avEl) {
+      var av = profile.avatar || (currentUser && currentUser.photoURL) || AVATAR_DEFAULT;
+      avEl.innerHTML = '<img src="' + av + '" onerror="this.parentElement.innerHTML=\'<span id=profileAvatarText>👤</span><div class=avatar-edit>✎</div>\'">' + '<div class="avatar-edit">✎</div>';
+    }
+    var f = document.getElementById('profFirstName'); if (f) f.value = profile.firstName || '';
+    var l = document.getElementById('profLastName'); if (l) l.value = profile.lastName || '';
+    var p = document.getElementById('profPrefix'); if (p) p.value = profile.prefix || '';
+    var nn = document.getElementById('profNickname'); if (nn) nn.value = profile.nickname || '';
+    var ss = document.getElementById('profStatus'); if (ss) ss.value = profile.status || '';
+    var pbtn = document.getElementById('profileBtn');
+    if (pbtn) {
+      pbtn.classList.toggle('logged', !!currentUser);
+      if (profile.avatar) pbtn.innerHTML = '<img class="avatar-mini" src="' + profile.avatar + '"><span class="profile-dot"></span>';
+      else if (profile.firstName) pbtn.innerHTML = '<span style="font-size:16px;font-weight:600;color:#fff;">' + profile.firstName[0].toUpperCase() + '</span><span class="profile-dot"></span>';
+      else pbtn.innerHTML = '👤<span class="profile-dot"></span>';
+    }
+    var logoutBtn = document.getElementById('profileLogoutBtn'); if (logoutBtn) logoutBtn.style.display = currentUser || profile.uid ? 'block' : 'none';
+    var guestHint = document.getElementById('profileGuestHint'); if (guestHint) guestHint.style.display = currentUser ? 'none' : 'block';
+    var googleBtn = document.getElementById('profileGoogleBtn'); if (googleBtn) googleBtn.style.display = currentUser ? 'none' : 'flex';
+    var anonBtn = document.getElementById('profileAnonBtn'); if (anonBtn) anonBtn.style.display = currentUser ? 'none' : 'flex';
+    var emailFields = document.getElementById('emailAuthFields'); if (emailFields) emailFields.style.display = currentUser ? 'none' : 'block';
+    var loginBtn = document.getElementById('profileLoginEmailBtn'); if (loginBtn) loginBtn.style.display = currentUser ? 'none' : 'block';
+    var regBtn = document.getElementById('profileRegisterEmailBtn'); if (regBtn) regBtn.style.display = currentUser ? 'none' : 'block';
+    var resetBtn = document.getElementById('profileResetBtn'); if (resetBtn) resetBtn.style.display = currentUser ? 'none' : 'block';
+    // В APK WebView Google-popup заблокирован — скрываем Gmail
+    if (window.AndroidLauncher) {
+      if (googleBtn) googleBtn.style.display = 'none';
+      var gHint = document.getElementById('profileGuestHint');
+      if (gHint && !currentUser) gHint.textContent = 'Войдите через Email или заполните поля вручную.';
+    }
+  } catch (e) { console.warn('renderProfileUI error:', e); }
 }
-function openProfile() { loadProfile(); var o = document.getElementById('profileOverlay'); o.classList.remove('closing'); o.classList.add('show'); sfx('click'); if (firebaseReady) loadFriends(); }
-function closeProfile() { var o = document.getElementById('profileOverlay'); o.classList.add('closing'); setTimeout(function() { o.classList.remove('show','closing'); }, 250); sfx('click'); }
-document.getElementById('profileBtn').onclick = openProfile;
-document.getElementById('closeProfile').onclick = closeProfile;
-document.getElementById('profileCloseBtn').onclick = closeProfile;
-document.getElementById('profileOverlay').onclick = function(e) { if (e.target === this) closeProfile(); };
+function openProfile() { loadProfile(); var o = document.getElementById('profileOverlay'); if (!o) return; o.classList.remove('closing'); o.classList.add('show'); sfx('click'); if (firebaseReady) loadFriends(); }
+function closeProfile() { var o = document.getElementById('profileOverlay'); if (!o) return; o.classList.add('closing'); setTimeout(function() { o.classList.remove('show','closing'); }, 250); sfx('click'); }
+safeBind('profileBtn', function() { openProfile(); });
+safeBind('closeProfile', closeProfile);
+safeBind('profileCloseBtn', closeProfile);
+var profileOverlayEl = document.getElementById('profileOverlay');
+if (profileOverlayEl) profileOverlayEl.onclick = function(e) { if (e.target === this) closeProfile(); };
 document.getElementById('profileAvatar').onclick = function() { try { document.getElementById('avatarInput').click(); } catch (e) { toast('Выбор файла недоступен'); } };
 document.getElementById('avatarInput').addEventListener('change', function(e) {
   var file = e.target.files[0]; if (!file) return;
@@ -1463,8 +1509,8 @@ document.getElementById('profileSaveBtn').onclick = function() {
   if (firebaseReady && currentUser) saveProfileToFirebase();
   showProfileSuccess('Профиль сохранён');
 };
-function showProfileSuccess(msg) { var el = document.getElementById('profileSuccess'); el.textContent = msg; el.classList.add('show'); setTimeout(function() { el.classList.remove('show'); }, 2500); }
-function showProfileError(msg) { var el = document.getElementById('profileError'); el.textContent = msg; el.classList.add('show'); setTimeout(function() { el.classList.remove('show'); }, 4000); }
+function showProfileSuccess(msg) { var el = document.getElementById('profileSuccess'); if (!el) return; el.textContent = msg; el.classList.add('show'); setTimeout(function() { el.classList.remove('show'); }, 2500); }
+function showProfileError(msg) { var el = document.getElementById('profileError'); if (!el) return; el.textContent = msg; el.classList.add('show'); setTimeout(function() { el.classList.remove('show'); }, 4000); }
 function loadProfileFromFirebase(user) { if (!firebaseDb) return; firebaseDb.collection('users').doc(user.uid).get().then(function(doc) { if (doc.exists) { var d = doc.data(); profile.firstName = d.firstName || profile.firstName; profile.lastName = d.lastName || profile.lastName; profile.prefix = d.prefix || profile.prefix; profile.nickname = d.nickname || profile.nickname; profile.status = d.status || profile.status; profile.avatar = d.avatar || profile.avatar; } else { if (user.displayName) { var parts = user.displayName.split(' '); profile.firstName = parts[0] || profile.firstName; profile.lastName = parts.slice(1).join(' ') || profile.lastName; } if (user.email) profile.nickname = user.email.split('@')[0]; if (user.photoURL) profile.avatar = user.photoURL; else if (user.email) profile.avatar = AVATAR_DEFAULT; } profile.uid = user.uid; profile.provider = user.providerData[0] ? user.providerData[0].providerId : 'firebase'; saveProfile(); renderProfileUI(); }).catch(function(e) { console.warn(e); }); }
 function saveProfileToFirebase() { if (!firebaseReady || !currentUser || !firebaseDb) return; debounceSync(); }
 var syncDebounceTimer = null;
@@ -1514,7 +1560,6 @@ document.getElementById('profileRegisterEmailBtn').onclick = function() {
     profile.avatar = AVATAR_DEFAULT;
     profile.nickname = profile.nickname || d.email.split('@')[0];
     saveProfile(); renderProfileUI();
-    // отправка письма для верификации (необязательно)
     try { result.user.sendEmailVerification().catch(function(){}); } catch (e) {}
     showProfileSuccess('Регистрация успешна! Проверьте почту для подтверждения.');
     sfx('success');
@@ -1554,7 +1599,6 @@ document.getElementById('profileGoogleBtn').onclick = function() {
     sfx('success');
   }).catch(function(err) {
     if (err.code === 'auth/popup-blocked' || err.code === 'auth/operation-not-supported-in-this-environment' || err.code === 'auth/popup-closed-by-user') {
-      // fallback на редирект
       try { firebaseAuth.signInWithRedirect(provider); } catch (e) { showProfileError('Popup заблокирован. Используйте Email или Гостевой вход.'); }
     } else if (err.code === 'auth/unauthorized-domain') {
       showProfileError('Домен не авторизован в Firebase (Authentication → Settings → Authorized domains).');
@@ -1563,7 +1607,6 @@ document.getElementById('profileGoogleBtn').onclick = function() {
     }
   });
 };
-// Обработка возврата после redirect
 if (firebaseReady && firebaseAuth) {
   firebaseAuth.getRedirectResult().then(function(result) {
     if (result && result.user) {
@@ -1598,8 +1641,7 @@ document.getElementById('profileLogoutBtn').onclick = function() {
     profile.uid = null; profile.provider = 'local'; saveProfile(); renderProfileUI(); showProfileSuccess('Вы вышли');
   }
 };
- <!-- ===== ЧАСТЬ 4/4: музыка, заметки, калькулятор, настройки, старт ===== -->
-// ========== MUSIC ==========
+ // ========== MUSIC ==========
 var musicTracks = []; var musicCurrentIndex = -1; var musicAudio = new Audio();
 var musicPlaying = false; var musicLikedOnly = false;
 var musicYtPlayer = null; var musicYtReady = false; var musicYtCurrentId = null;
@@ -1736,7 +1778,7 @@ document.getElementById('musicVolume').oninput = function(e) { settings.musicVol
 function closeMusicOverlay() { var o = document.getElementById('musicOverlay'); if (!o) return; o.classList.add('closing'); setTimeout(function() { o.classList.remove('show','closing'); }, 320); sfx('click'); }
 document.getElementById('musicCloseBtn').onclick = closeMusicOverlay;
 document.getElementById('musicOverlay').onclick = function(e) { if (e.target === this) closeMusicOverlay(); };
-document.getElementById('musicMini').onclick = function() { var o = document.getElementById('musicOverlay'); o.classList.remove('closing'); o.classList.add('show'); renderMusicList(); };
+document.getElementById('musicMini').onclick = function() { var o = document.getElementById('musicOverlay'); if (!o) return; o.classList.remove('closing'); o.classList.add('show'); renderMusicList(); };
 
 // ========== NOTES ==========
 var notes = []; var notesFilter = 'all'; var notesSearchQuery = ''; var notesUseLocal = false;
@@ -1782,7 +1824,7 @@ document.getElementById('noteQuickAdd').onclick = function() { var inp = documen
 document.getElementById('noteQuickInput').addEventListener('keydown', function(e) { if (e.key === 'Enter') document.getElementById('noteQuickAdd').click(); });
 document.getElementById('noteSearchInput').addEventListener('input', function(e) { notesSearchQuery = e.target.value.toLowerCase().trim(); renderNotes(); });
 document.querySelectorAll('.notes-filter-btn').forEach(function(btn) { btn.onclick = function() { document.querySelectorAll('.notes-filter-btn').forEach(function(b) { b.classList.remove('active'); }); btn.classList.add('active'); notesFilter = btn.dataset.filter; renderNotes(); sfx('click'); }; });
-document.getElementById('notesCloseBtn').onclick = function() { var o = document.getElementById('notesOverlay'); o.classList.add('closing'); setTimeout(function() { o.classList.remove('show','closing'); }, 320); sfx('click'); };
+document.getElementById('notesCloseBtn').onclick = function() { var o = document.getElementById('notesOverlay'); if (!o) return; o.classList.add('closing'); setTimeout(function() { o.classList.remove('show','closing'); }, 320); sfx('click'); };
 document.getElementById('notesOverlay').onclick = function(e) { if (e.target === this) { this.classList.add('closing'); var o = this; setTimeout(function() { o.classList.remove('show','closing'); }, 320); } };
 function checkReminders() { var now = Date.now(); var changed = false; notes.forEach(function(n) { if (n.remindAt && !n.notified && !n.done) { var t = new Date(n.remindAt).getTime(); if (t <= now) { n.notified = true; changed = true; if ('Notification' in window && Notification.permission === 'granted') { try { new Notification('Fly Launcher — напоминание', { body: n.text }); } catch (e) {} } else toast('⏰ ' + n.text); if (n.repeat) { var next = new Date(n.remindAt); if (n.repeat === 'daily') next.setDate(next.getDate() + 1); else if (n.repeat === 'weekly') next.setDate(next.getDate() + 7); else if (n.repeat === 'monthly') next.setMonth(next.getMonth() + 1); n.remindAt = next.toISOString(); n.notified = false; } saveNote(n); } } }); if (changed) renderNotes(); }
 
@@ -1822,7 +1864,7 @@ var convUnits = { length: { m: 1, km: 1000, cm: 0.01, mm: 0.001, in: 0.0254, ft:
 function updateConverter() { var type = document.getElementById('convType').value; var units = Object.keys(convUnits[type]); var fromSel = document.getElementById('convFrom'), toSel = document.getElementById('convTo'); fromSel.innerHTML = ''; toSel.innerHTML = ''; units.forEach(function(u) { fromSel.innerHTML += '<option value="' + u + '">' + u + '</option>'; toSel.innerHTML += '<option value="' + u + '">' + u + '</option>'; }); toSel.selectedIndex = Math.min(1, units.length - 1); doConvert(); }
 function doConvert() { var type = document.getElementById('convType').value; var val = parseFloat(document.getElementById('convValue').value) || 0; var from = document.getElementById('convFrom').value; var to = document.getElementById('convTo').value; var result = 0; if (type === 'temp') { var c = from === 'C' ? val : from === 'F' ? (val - 32) * 5/9 : val - 273.15; result = to === 'C' ? c : to === 'F' ? c * 9/5 + 32 : c + 273.15; } else { var units = convUnits[type]; result = val * units[from] / units[to]; } document.getElementById('convResult').textContent = (Math.round(result * 1e6) / 1e6) + ' ' + to; }
 ['convType','convValue','convFrom','convTo'].forEach(function(id) { var el = document.getElementById(id); if (el) { el.oninput = doConvert; el.onchange = function() { if (id === 'convType') updateConverter(); else doConvert(); }; } });
-document.getElementById('calcCloseBtn').onclick = function() { var o = document.getElementById('calcOverlay'); o.classList.add('closing'); setTimeout(function() { o.classList.remove('show','closing'); }, 320); sfx('click'); };
+document.getElementById('calcCloseBtn').onclick = function() { var o = document.getElementById('calcOverlay'); if (!o) return; o.classList.add('closing'); setTimeout(function() { o.classList.remove('show','closing'); }, 320); sfx('click'); };
 document.getElementById('calcOverlay').onclick = function(e) { if (e.target === this) { this.classList.add('closing'); var o = this; setTimeout(function() { o.classList.remove('show','closing'); }, 320); } };
 document.getElementById('calcHistoryToggle').onclick = function() { document.getElementById('calcHistory').classList.toggle('show'); };
 
@@ -1950,7 +1992,6 @@ function applySettings() {
   } catch (e) { console.error('applySettings error:', e); }
 }
 
-// SETTINGS MODAL
 function openSettingsModal() { try { if (!settingsBg) return; settingsBg.classList.remove('closing'); renderSettingsTabs(); renderSettingsItems(); settingsBg.classList.add('show'); sfx('click'); } catch (e) { console.error(e); } }
 function closeSettingsModal() { if (!settingsBg) return; settingsBg.classList.add('closing'); setTimeout(function() { settingsBg.classList.remove('show','closing'); }, 400); sfx('click'); }
 document.getElementById('settingsBtn').onclick = openSettingsModal;
@@ -1962,8 +2003,36 @@ document.getElementById('settingsSearchInput').addEventListener('input', functio
 var toastTimer;
 function toast(text) { var t = document.getElementById('toast'); if (!t) return; t.textContent = text; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(function() { t.classList.remove('show'); }, settings.toastDuration || 2500); }
 
-// LOADER
-function runLoader() { if (!settings.loaderEnabled) { var l = document.getElementById('loader'); if (l) l.classList.add('hide'); return; } var loader = document.getElementById('loader'); var fill = document.getElementById('loaderBarFill'); if (!loader || !fill) return; var progress = 0; var interval = setInterval(function() { progress += Math.random() * 15 + 5; if (progress >= 100) { progress = 100; clearInterval(interval); setTimeout(function() { loader.classList.add('hide'); setTimeout(function() { if (loader.parentNode) loader.style.display = 'none'; }, 800); }, 300); } fill.style.width = progress + '%'; }, 180); }
+// LOADER (ИСПРАВЛЕНО: страховка + скрытие)
+function runLoader() {
+  var loader = document.getElementById('loader');
+  if (!loader) return;
+  if (!settings.loaderEnabled) {
+    loader.classList.add('hide');
+    setTimeout(function(){ if (loader.parentNode) loader.style.display = 'none'; }, 900);
+    return;
+  }
+  var fill = document.getElementById('loaderBarFill');
+  if (!fill) { loader.classList.add('hide'); setTimeout(function(){ if (loader.parentNode) loader.style.display = 'none'; }, 900); return; }
+  var progress = 0;
+  var interval = setInterval(function() {
+    progress += Math.random() * 15 + 5;
+    if (progress >= 100) {
+      progress = 100; clearInterval(interval);
+      setTimeout(function() {
+        loader.classList.add('hide');
+        setTimeout(function() { if (loader.parentNode) loader.style.display = 'none'; }, 800);
+      }, 300);
+    }
+    fill.style.width = progress + '%';
+  }, 180);
+  setTimeout(function() {
+    if (loader && !loader.classList.contains('hide')) {
+      loader.classList.add('hide');
+      setTimeout(function(){ if (loader.parentNode) loader.style.display = 'none'; }, 800);
+    }
+  }, 4000);
+}
 
 // PWA
 var deferredPrompt = null;
@@ -2004,8 +2073,16 @@ try {
   window.addEventListener('resize', function() { detectTablet(); applySettings(); });
 } catch (err) {
   console.error('Ошибка запуска:', err);
-  document.body.innerHTML = '<div style="padding:40px;color:#fff;font-family:sans-serif"><h1>Ошибка</h1><pre style="margin-top:20px;background:#000;padding:20px;border-radius:10px;overflow:auto">' + err.message + '\n\n' + (err.stack || '') + '</pre></div>';
+  if (typeof toast === 'function') toast('Ошибка запуска: ' + err.message);
 }
+
+// FIX: принудительно скрыть loader после полной загрузки
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    var loader = document.getElementById('loader');
+    if (loader) { loader.classList.add('hide'); setTimeout(function(){ if (loader.parentNode) loader.style.display='none'; }, 800); }
+  }, 4500);
+});
 </script>
 </body>
 </html>

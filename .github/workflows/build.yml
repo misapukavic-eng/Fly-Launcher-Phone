@@ -24,42 +24,49 @@ jobs:
           distribution: 'zulu'
           java-version: '17'
 
-      - name: Инициализация проекта
+      - name: Ручная настройка Capacitor (без cap init)
         run: |
-          npm init -y
-          # Важно: --web-dir=. указывает, что сайт лежит в корне
-          npx cap init "Fly Launcher" "com.fly.launcher" --web-dir=.
+          # 1. Создаем package.json вручную, чтобы избежать конфликтов
+          echo '{"name":"fly-launcher","version":"1.0.0","private":true}' > package.json
+          
+          # 2. Устанавливаем Capacitor
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          
+          # 3. Создаем capacitor.config.json вручную (это надежнее чем cap init)
+          cat > capacitor.config.json << EOF
+          {
+            "appId": "com.fly.launcher",
+            "appName": "Fly Launcher",
+            "webDir": ".",
+            "bundledWebRuntime": false
+          }
+          EOF
+          
+          # 4. Добавляем платформу Android
           npx cap add android
+          
+          # 5. Синхронизируем веб-файлы с Android проектом
           npx cap sync android
 
-      - name: Копирование иконки (безопасный метод)
+      - name: Установка иконки
         run: |
-          # Создаем папки для всех разрешений
-          mkdir -p android/app/src/main/res/mipmap-hdpi
-          mkdir -p android/app/src/main/res/mipmap-mdpi
-          mkdir -p android/app/src/main/res/mipmap-xhdpi
-          mkdir -p android/app/src/main/res/mipmap-xxhdpi
-          mkdir -p android/app/src/main/res/mipmap-xxxhdpi
-          
-          # Если icon.png есть в корне, копируем его. Если нет - ничего не делаем, чтобы не ломать сборку
           if [ -f icon.png ]; then
-            cp icon.png android/app/src/main/res/mipmap-hdpi/ic_launcher.png
-            cp icon.png android/app/src/main/res/mipmap-mdpi/ic_launcher.png
-            cp icon.png android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
-            cp icon.png android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
-            cp icon.png android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
-            echo "✅ Иконка установлена!"
+            for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+              mkdir -p android/app/src/main/res/mipmap-$density
+              cp icon.png android/app/src/main/res/mipmap-$density/ic_launcher.png
+            done
+            echo "Иконка установлена"
           else
-            echo "⚠️ Файл icon.png не найден, используется стандартная иконка."
+            echo "Иконка не найдена, используется стандартная"
           fi
 
       - name: Сборка APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleDebug --no-daemon
 
-      - name: Загрузка результата
+      - name: Загрузка APK
         uses: actions/upload-artifact@v4
         with:
           name: FlyLauncher-APK

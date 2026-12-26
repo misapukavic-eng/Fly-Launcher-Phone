@@ -50,7 +50,6 @@
   body.theme-contrast::before { display:none; }
   body.theme-ocean { --bg-1:#031a2e; --bg-grad-1:rgba(14,165,233,0.4); --bg-grad-2:rgba(6,182,212,0.3); --bg-grad-3:rgba(59,130,246,0.3); --accent:#0ea5e9; --accent-2:#22d3ee; }
 
-  /* OPTIMIZATION */
   body.opt-on .app, body.opt-on .tab, body.opt-on .brand, body.opt-on .weather, body.opt-on .battery, body.opt-on #settingsBtn, body.opt-on #fab, body.opt-on .menu-btn, body.opt-on .profile-btn { will-change:transform, opacity; transform:translate3d(0,0,0); backface-visibility:hidden; }
   body.opt-on #grid { will-change:scroll-position; }
   body.opt-on .modal, body.opt-on .dropdown-sheet, body.opt-on .music-panel, body.opt-on .notes-panel, body.opt-on .calc-panel, body.opt-on .profile-panel, body.opt-on .menu-panel, body.opt-on .clock-panel { will-change:transform, opacity; backface-visibility:hidden; }
@@ -91,8 +90,8 @@
   body.lg-light.lg-on .modal, body.lg-light.lg-on .dropdown-sheet, body.lg-light.lg-on .music-panel, body.lg-light.lg-on .notes-panel, body.lg-light.lg-on .calc-panel, body.lg-light.lg-on .clock-panel { backdrop-filter:blur(20px) saturate(160%); -webkit-backdrop-filter:blur(20px) saturate(160%); }
   body.lg-light.lg-on .settings-item, body.lg-light.lg-on .slider-row, body.lg-light.lg-on .dropdown-option { background:rgba(255,255,255,0.05); backdrop-filter:none; -webkit-backdrop-filter:none; }
 
-  /* ===== КРАСИВЫЙ LOADER ===== */
-  #loader { position:fixed; inset:0; z-index:99999; background:#000; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; transition:opacity 0.5s cubic-bezier(0.4,0,0.2,1), transform 0.5s cubic-bezier(0.4,0,0.2,1), visibility 0.5s; }
+  /* ===== LOADER ===== */
+  #loader { position:fixed; inset:0; z-index:99999; background:#000; display:flex; flex-direction:column; align-items:center; justify-content:center; overflow:hidden; transition:opacity 0.5s var(--ease), transform 0.5s var(--ease), visibility 0.5s; }
   #loader.hide { opacity:0; transform:scale(1.06); visibility:hidden; pointer-events:none; display:none !important; }
   #loader .loader-orb-wrap { position:relative; width:120px; height:120px; display:flex; align-items:center; justify-content:center; }
   #loader .loader-orb { position:relative; z-index:2; width:84px; height:84px; border-radius:24px; background:linear-gradient(135deg, #4C75A3, #2b4c73); display:flex; align-items:center; justify-content:center; font-size:44px; font-weight:700; color:#fff; letter-spacing:-2px; box-shadow:0 12px 40px rgba(76,117,163,0.5), inset 0 2px 0 rgba(255,255,255,0.25), inset 0 -6px 16px rgba(0,0,0,0.35); animation:orbPulse 1.8s ease-in-out infinite; }
@@ -104,7 +103,7 @@
   @keyframes titleFade { from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:translateY(0)} }
   #loader .loader-subtitle { margin-top:6px; font-size:11px; color:rgba(255,255,255,0.45); letter-spacing:2px; text-transform:uppercase; animation:titleFade 1.2s ease-out 0.15s both; }
   #loader .loader-bar { margin-top:22px; width:180px; height:3px; border-radius:2px; background:rgba(255,255,255,0.12); overflow:hidden; animation:titleFade 1.2s ease-out 0.3s both; }
-  #loader .loader-bar-fill { height:100%; width:0%; border-radius:2px; background:linear-gradient(90deg, #8b5cf6, #d946ef, #8b5cf6); background-size:200% 100%; animation:barShine 1.2s linear infinite; transition:width 0.18s cubic-bezier(0.4,0,0.2,1); }
+  #loader .loader-bar-fill { height:100%; width:0%; border-radius:2px; background:linear-gradient(90deg, #8b5cf6, #d946ef, #8b5cf6); background-size:200% 100%; animation:barShine 1.2s linear infinite; transition:width 0.18s var(--ease); }
   @keyframes barShine { 0%{background-position:0% 50%} 100%{background-position:200% 50%} }
   #loader .loader-dots { margin-top:14px; display:flex; gap:5px; }
   #loader .loader-dots span { width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,0.35); animation:dotPulse 1s ease-in-out infinite; }
@@ -115,9 +114,12 @@
   /* ===== АНИМАЦИИ ===== */
   @keyframes appIn { 0%{opacity:0; transform:scale(0.3) rotate(-15deg) translateY(20px)} 60%{opacity:1; transform:scale(1.08) rotate(4deg) translateY(-4px)} 100%{opacity:1; transform:scale(1) rotate(0deg) translateY(0)} }
   @keyframes gridFadeIn { from{opacity:0; transform:translateY(10px) scale(0.98)} to{opacity:1; transform:translateY(0) scale(1)} }
-  @keyframes panelIn { 0%{opacity:0; transform:scale(0.4) translateY(80px) rotate(-3deg)} 60%{opacity:1; transform:scale(1.03) translateY(-8px) rotate(1deg)} 100%{opacity:1; transform:scale(1) translateY(0) rotate(0deg)} }
   @keyframes overlayFadeIn { from{opacity:0} to{opacity:1} }
+  @keyframes overlayFadeOut { from{opacity:1} to{opacity:0} }
   @keyframes sheetUp { 0%{transform:translateY(100%) scale(0.85); opacity:0} 100%{transform:translateY(0) scale(1); opacity:1} }
+  @keyframes sheetDown { 0%{transform:translateY(0) scale(1); opacity:1} 100%{transform:translateY(100%) scale(0.85); opacity:0} }
+  @keyframes panelIn { 0%{opacity:0; transform:scale(0.4) translateY(80px) rotate(-3deg)} 60%{opacity:1; transform:scale(1.03) translateY(-8px) rotate(1deg)} 100%{opacity:1; transform:scale(1) translateY(0) rotate(0deg)} }
+  @keyframes panelOut { 0%{opacity:1; transform:scale(1) translateY(0)} 100%{opacity:0; transform:scale(0.5) translateY(60px) rotate(2deg)} }
    /* APP OPEN OVERLAY */
   #appOpenOverlay { position:fixed; inset:0; z-index:9998; display:none; align-items:center; justify-content:center; background:rgba(10,5,20,0); transition:background 0.4s var(--ease); pointer-events:none; }
   #appOpenOverlay.show { display:flex; background:rgba(10,5,20,0.85); }
@@ -191,7 +193,7 @@
   .tab.active { background:linear-gradient(135deg, var(--accent), var(--accent-2)); border-color:transparent; color:#fff; box-shadow:0 4px 14px rgba(139,92,246,0.5); transform:scale(1.05); }
   .tab:active { transform:scale(0.9); }
 
-  /* ЖЁСТКАЯ СЕТКА И ИКОНКИ */
+  /* PHONE GRID 4 COLUMNS */
   #grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px; padding:0 12px 120px; overflow-y:auto; max-height:calc(100vh - 250px); -webkit-overflow-scrolling:touch; align-items:start; }
   #grid::-webkit-scrollbar { display:none; }
   #grid.app-grid-anim { animation:gridFadeIn 0.35s var(--ease-bounce); }
@@ -236,7 +238,9 @@
 
   #menuOverlay { position:fixed; inset:0; z-index:9996; background:rgba(10,5,20,0.55); backdrop-filter:blur(14px); display:none; align-items:flex-end; justify-content:center; padding:0; }
   #menuOverlay.show { display:flex !important; }
+  #menuOverlay.closing { animation:overlayFadeOut 0.25s var(--ease) forwards; }
   .menu-panel { width:100%; max-width:440px; background:rgba(22,10,42,0.97); border:1px solid rgba(255,255,255,0.1); border-bottom:none; border-radius:24px 24px 0 0; padding:16px 14px 24px; color:var(--text); display:flex; flex-direction:column; animation:sheetUp 0.3s var(--ease-bounce); }
+  #menuOverlay.closing .menu-panel { animation:sheetDown 0.25s var(--ease) forwards; }
   .menu-panel h3 { font-size:15px; font-weight:600; text-align:center; margin-bottom:12px; }
   .menu-list { display:flex; flex-direction:column; gap:8px; }
   .menu-item { display:flex; align-items:center; gap:12px; padding:12px 14px; background:linear-gradient(135deg, rgba(139,92,246,0.12), rgba(217,70,239,0.08)); border:1px solid rgba(255,255,255,0.08); border-radius:14px; cursor:pointer; font-size:13px; font-weight:500; }
@@ -248,7 +252,9 @@
 
   #musicOverlay, #notesOverlay, #calcOverlay, #profileOverlay, #folderOverlay, #clockOverlay { position:fixed; inset:0; z-index:9996; background:rgba(10,5,20,0.6); backdrop-filter:blur(18px); display:none; align-items:center; justify-content:center; padding:14px; }
   #musicOverlay.show, #notesOverlay.show, #calcOverlay.show, #profileOverlay.show, #folderOverlay.show, #clockOverlay.show { display:flex !important; }
+  #musicOverlay.closing, #notesOverlay.closing, #calcOverlay.closing, #profileOverlay.closing, #folderOverlay.closing, #clockOverlay.closing { animation:overlayFadeOut 0.25s var(--ease) forwards; }
   .music-panel, .notes-panel, .calc-panel, .profile-panel, .folder-panel, .clock-panel { width:100%; max-width:440px; max-height:90vh; background:rgba(22,10,42,0.97); border:1px solid rgba(255,255,255,0.1); border-radius:22px; padding:16px; color:var(--text); display:flex; flex-direction:column; overflow:hidden; animation:panelIn 0.4s var(--ease-bounce); }
+  #musicOverlay.closing .music-panel, #notesOverlay.closing .notes-panel, #calcOverlay.closing .calc-panel, #profileOverlay.closing .profile-panel, #folderOverlay.closing .folder-panel, #clockOverlay.closing .clock-panel { animation:panelOut 0.25s var(--ease) forwards; }
   .notes-panel, .calc-panel, .clock-panel, .profile-panel { overflow-y:auto; }
   .music-header, .notes-header, .calc-header, .profile-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
   .music-header h2, .notes-header h2, .calc-header h2, .profile-header h2 { font-size:15px; font-weight:600; }
@@ -258,7 +264,7 @@
   #saveBtn { background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#fff; }
   #cancelBtn { background:rgba(255,255,255,0.08); border:1px solid var(--glass-border); color:var(--text); }
 
-  /* MUSIC / NOTES / CALC / CLOCK / PROFILE / SETTINGS — компактно */
+  /* MUSIC / NOTES / CALC / CLOCK / PROFILE / SETTINGS */
   .music-url-row { display:flex; gap:6px; margin-bottom:8px; }
   .music-url-input { flex:1; padding:9px 11px; background:rgba(255,255,255,0.07); border:1px solid var(--glass-border); border-radius:10px; color:var(--text); font-size:12px; outline:none; min-width:0; }
   .music-url-add { padding:9px 12px; border-radius:10px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#fff; border:none; font-size:12px; font-weight:600; cursor:pointer; }
@@ -408,7 +414,8 @@
 
   .modal-bg { position:fixed; inset:0; background:rgba(10,5,20,0.55); backdrop-filter:blur(18px); display:none; align-items:center; justify-content:center; z-index:100; padding:16px; }
   .modal-bg.show { display:flex; }
-  .modal { width:100%; max-width:420px; max-height:88vh; overflow-y:auto; background:rgba(30,13,58,0.94); backdrop-filter:blur(40px); border:1px solid rgba(255,255,255,0.12); border-radius:22px; padding:18px 16px; color:var(--text); }
+  .modal { width:100%; max-width:420px; max-height:88vh; overflow-y:auto; background:rgba(30,13,58,0.94); backdrop-filter:blur(40px); border:1px solid rgba(255,255,255,0.12); border-radius:22px; padding:18px 16px; color:var(--text); animation:panelIn 0.4s var(--ease-bounce); }
+  #settingsBg.closing .modal { animation:panelOut 0.25s var(--ease) forwards; }
   .modal input[type="text"], .modal input[type="url"], .modal input[type="search"], .modal input[type="email"], .modal input[type="password"] { width:100%; padding:10px 12px; background:rgba(255,255,255,0.07); border:1px solid var(--glass-border); border-radius:10px; color:var(--text); font-size:12px; margin-bottom:10px; outline:none; }
   .settings-search input { width:100%; padding:9px 12px; background:rgba(255,255,255,0.07); border:1px solid var(--glass-border); border-radius:10px; color:var(--text); font-size:12px; outline:none; }
   .settings-tabs { display:flex; gap:5px; overflow-x:auto; padding-bottom:8px; margin-bottom:10px; border-bottom:1px solid var(--glass-border); }
@@ -433,7 +440,9 @@
   .slider::-webkit-slider-thumb { -webkit-appearance:none; width:15px; height:15px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); border-radius:50%; border:2px solid #fff; }
   .dropdown-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.5); backdrop-filter:blur(10px); z-index:9999; display:none; align-items:flex-end; justify-content:center; }
   .dropdown-overlay.show { display:flex; }
+  .dropdown-overlay.closing { animation:overlayFadeOut 0.25s var(--ease) forwards; }
   .dropdown-sheet { width:100%; max-width:440px; background:rgba(30,13,58,0.96); backdrop-filter:blur(40px); border-radius:22px 22px 0 0; padding:16px 14px 22px; max-height:70vh; overflow-y:auto; animation:sheetUp 0.3s var(--ease-bounce); }
+  .dropdown-overlay.closing .dropdown-sheet { animation:sheetDown 0.25s var(--ease) forwards; }
   .dropdown-sheet h3 { font-size:14px; font-weight:600; text-align:center; margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid var(--glass-border); }
   .dropdown-option { padding:11px 14px; background:rgba(255,255,255,0.04); border:1px solid var(--glass-border); border-radius:11px; margin-bottom:5px; cursor:pointer; font-size:12px; display:flex; justify-content:space-between; align-items:center; }
   .dropdown-option.active { background:linear-gradient(135deg, rgba(139,92,246,0.3), rgba(217,70,239,0.3)); border-color:var(--accent); }
@@ -762,14 +771,14 @@
 <script src="https://www.youtube.com/iframe_api"></script>
 
 <script>
-/* ====== FLY LAUNCHER v25 ====== */
-var STORAGE_KEY = 'fly-launcher-apps-v25';
-var SETTINGS_KEY = 'fly-launcher-settings-v25';
-var FOLDERS_KEY = 'fly-launcher-folders-v25';
-var PROFILE_KEY = 'fly-launcher-profile-v25';
-var CUSTOM_FONTS_KEY = 'fly-custom-fonts-v25';
-var NOTES_KEY = 'fly-notes-v25';
-var CALC_KEY = 'fly-calc-history-v25';
+/* ====== FLY LAUNCHER PHONE v26 ====== */
+var STORAGE_KEY = 'fly-launcher-apps-v26';
+var SETTINGS_KEY = 'fly-launcher-settings-v26';
+var FOLDERS_KEY = 'fly-launcher-folders-v26';
+var PROFILE_KEY = 'fly-launcher-profile-v26';
+var CUSTOM_FONTS_KEY = 'fly-custom-fonts-v26';
+var NOTES_KEY = 'fly-notes-v26';
+var CALC_KEY = 'fly-calc-history-v26';
 var AVATAR_DEFAULT = 'icon.svg';
 
 var apps = []; var folders = []; var activeCat = 'Все'; var jiggleMode = false;
@@ -778,7 +787,7 @@ var activePopup = null; var activeDropdown = null; var isTablet = false;
 var DEFAULT_SETTINGS = {
   theme:'dark', colorTheme:'neon-purple', appIconStyle:'rounded',
   iconSize:0.75, iconRadius:16, glassBlur:16,
-  animSpeed:1, appGridGap:8, gridCols:4,
+  animSpeed:1, appGridGap:10, gridCols:4,
   volume:70, brightness:85, fontSize:100, sounds:true,
   showWeather:true, showBattery:true, showBatteryPercent:true,
   showWeatherIcon:true, weatherUnit:'c',
@@ -879,7 +888,7 @@ try {
   }
 } catch (e) { console.warn('Firebase init failed:', e); }
 
-var db = null, DB_NAME = 'fly-launcher-db-v25';
+var db = null, DB_NAME = 'fly-launcher-db-v26';
 function openDB() { return new Promise(function(resolve, reject) { if (db) { resolve(db); return; } if (!window.indexedDB) { reject('No IndexedDB'); return; } var req = indexedDB.open(DB_NAME, 1); req.onupgradeneeded = function(e) { var d = e.target.result; ['tracks','notes','wallpapers'].forEach(function(s) { if (!d.objectStoreNames.contains(s)) d.createObjectStore(s, { keyPath:'id', autoIncrement:true }); }); }; req.onsuccess = function(e) { db = e.target.result; resolve(db); }; req.onerror = function() { reject(req.error); }; }); }
 function dbTx(store, mode, cb) { return openDB().then(function(d) { return new Promise(function(resolve, reject) { var tx = d.transaction(store, mode); var req = cb(tx.objectStore(store)); req.onsuccess = function() { resolve(req.result); }; req.onerror = function() { reject(req.error); }; }); }); }
 function dbGetAll(s) { return dbTx(s, 'readonly', function(o) { return o.getAll(); }).then(function(r) { return r || []; }); }
@@ -1089,8 +1098,8 @@ function openFolderMenu(el, folder) {
   document.body.appendChild(popup); activePopup = popup;
   setTimeout(function() { document.addEventListener('click', function outside(e) { if (activePopup && !activePopup.contains(e.target)) closeAppPopup(); }, { once:true }); }, 10);
 }
-document.getElementById('closeFolder').onclick = function() { document.getElementById('folderOverlay').classList.remove('show'); };
-document.getElementById('folderOverlay').onclick = function(e) { if (e.target === this) this.classList.remove('show'); };
+document.getElementById('closeFolder').onclick = function() { document.getElementById('folderOverlay').classList.add('closing'); setTimeout(function() { document.getElementById('folderOverlay').classList.remove('show','closing'); }, 250); };
+document.getElementById('folderOverlay').onclick = function(e) { if (e.target === this) { this.classList.add('closing'); var o = this; setTimeout(function() { o.classList.remove('show','closing'); }, 250); } };
 
 var openOverlay = document.getElementById('appOpenOverlay');
 var openIconEl = document.getElementById('openIcon');
@@ -1202,13 +1211,13 @@ dropdownOverlay.onclick = function(e) { if (e.target === dropdownOverlay) closeD
 function safeBind(id, fn) { var el = document.getElementById(id); if (el) el.onclick = fn; else console.warn('FlyLauncher: элемент не найден:', id); }
 
 safeBind('menuBtn', function() { var o = document.getElementById('menuOverlay'); if (o) { o.classList.remove('closing'); o.classList.add('show'); sfx('click'); } });
-safeBind('menuCloseBtn', function() { var o = document.getElementById('menuOverlay'); if (!o) return; o.classList.add('closing'); setTimeout(function(){ o.classList.remove('show','closing'); }, 220); sfx('click'); });
+safeBind('menuCloseBtn', function() { var o = document.getElementById('menuOverlay'); if (!o) return; o.classList.add('closing'); setTimeout(function(){ o.classList.remove('show','closing'); }, 250); sfx('click'); });
 var menuOverlayEl = document.getElementById('menuOverlay');
-if (menuOverlayEl) menuOverlayEl.onclick = function(e) { if (e.target === this) { this.classList.add('closing'); var o = this; setTimeout(function(){ o.classList.remove('show','closing'); }, 220); } };
-safeBind('menuMusic', function() { var m = document.getElementById('menuOverlay'); if (m) m.classList.remove('show'); var o = document.getElementById('musicOverlay'); if (o) { o.classList.remove('closing'); o.classList.add('show'); renderMusicList(); } sfx('click'); });
-safeBind('menuNotes', function() { var m = document.getElementById('menuOverlay'); if (m) m.classList.remove('show'); var o = document.getElementById('notesOverlay'); if (o) { o.classList.remove('closing'); o.classList.add('show'); renderNotes(); } sfx('click'); });
-safeBind('menuCalc', function() { var m = document.getElementById('menuOverlay'); if (m) m.classList.remove('show'); var o = document.getElementById('calcOverlay'); if (o) { o.classList.remove('closing'); o.classList.add('show'); renderCalcGrid(); renderCalcHistory(); } sfx('click'); });
-safeBind('menuClock', function() { var m = document.getElementById('menuOverlay'); if (m) m.classList.remove('show'); var o = document.getElementById('clockOverlay'); if (o) { o.classList.remove('closing'); o.classList.add('show'); } sfx('click'); });
+if (menuOverlayEl) menuOverlayEl.onclick = function(e) { if (e.target === this) { this.classList.add('closing'); var o = this; setTimeout(function(){ o.classList.remove('show','closing'); }, 250); } };
+safeBind('menuMusic', function() { var m = document.getElementById('menuOverlay'); if (m) { m.classList.add('closing'); setTimeout(function(){ m.classList.remove('show','closing'); }, 200); } var o = document.getElementById('musicOverlay'); if (o) { o.classList.remove('closing'); o.classList.add('show'); renderMusicList(); } sfx('click'); });
+safeBind('menuNotes', function() { var m = document.getElementById('menuOverlay'); if (m) { m.classList.add('closing'); setTimeout(function(){ m.classList.remove('show','closing'); }, 200); } var o = document.getElementById('notesOverlay'); if (o) { o.classList.remove('closing'); o.classList.add('show'); renderNotes(); } sfx('click'); });
+safeBind('menuCalc', function() { var m = document.getElementById('menuOverlay'); if (m) { m.classList.add('closing'); setTimeout(function(){ m.classList.remove('show','closing'); }, 200); } var o = document.getElementById('calcOverlay'); if (o) { o.classList.remove('closing'); o.classList.add('show'); renderCalcGrid(); renderCalcHistory(); } sfx('click'); });
+safeBind('menuClock', function() { var m = document.getElementById('menuOverlay'); if (m) { m.classList.add('closing'); setTimeout(function(){ m.classList.remove('show','closing'); }, 200); } var o = document.getElementById('clockOverlay'); if (o) { o.classList.remove('closing'); o.classList.add('show'); } sfx('click'); });
 
 var swRunning = false, swStartTime = 0, swElapsed = 0, swLaps = [], swTimer = null;
 var tmRunning = false, tmTotalSec = 0, tmRemainSec = 0, tmEndTime = 0, tmTimer = null;
@@ -1224,9 +1233,9 @@ document.getElementById('tmStart').onclick = function() { if (tmRunning) { tmRem
 document.getElementById('tmReset').onclick = function() { tmRunning = false; clearInterval(tmTimer); tmRemainSec = 0; tmTotalSec = 0; document.getElementById('tmStart').textContent = 'Старт'; document.getElementById('tmProgress').style.width = '0%'; updateTMDisplay(); sfx('click'); };
 document.querySelectorAll('.clock-preset-btn').forEach(function(btn) { btn.onclick = function() { var sec = parseInt(btn.dataset.sec); document.getElementById('tmH').value = Math.floor(sec / 3600); document.getElementById('tmM').value = Math.floor((sec % 3600) / 60); document.getElementById('tmS').value = sec % 60; sfx('click'); }; });
 document.querySelectorAll('.clock-tab').forEach(function(tab) { tab.onclick = function() { document.querySelectorAll('.clock-tab').forEach(function(t) { t.classList.remove('active'); }); tab.classList.add('active'); var isSW = tab.dataset.tab === 'stopwatch'; document.getElementById('stopwatchPane').style.display = isSW ? 'block' : 'none'; document.getElementById('timerPane').style.display = isSW ? 'none' : 'block'; sfx('click'); }; });
-document.getElementById('closeClock').onclick = function() { document.getElementById('clockOverlay').classList.remove('show'); };
-document.getElementById('clockCloseBtn').onclick = function() { document.getElementById('clockOverlay').classList.remove('show'); };
-document.getElementById('clockOverlay').onclick = function(e) { if (e.target === this) this.classList.remove('show'); };
+document.getElementById('closeClock').onclick = function() { var o = document.getElementById('clockOverlay'); o.classList.add('closing'); setTimeout(function() { o.classList.remove('show','closing'); }, 250); };
+document.getElementById('clockCloseBtn').onclick = function() { var o = document.getElementById('clockOverlay'); o.classList.add('closing'); setTimeout(function() { o.classList.remove('show','closing'); }, 250); };
+document.getElementById('clockOverlay').onclick = function(e) { if (e.target === this) { this.classList.add('closing'); var o = this; setTimeout(function() { o.classList.remove('show','closing'); }, 250); } };
 
 var currentUser = null;
 var profile = { firstName:'', lastName:'', prefix:'', nickname:'', status:'', avatar:null, provider:'local', uid:null };
@@ -1282,7 +1291,7 @@ function renderProfileUI() {
 }
 
 function openProfile() { loadProfile(); var o = document.getElementById('profileOverlay'); if (!o) return; o.classList.remove('closing'); o.classList.add('show'); sfx('click'); if (firebaseReady) loadFriends(); }
-function closeProfile() { var o = document.getElementById('profileOverlay'); if (!o) return; o.classList.add('closing'); setTimeout(function() { o.classList.remove('show','closing'); }, 200); sfx('click'); }
+function closeProfile() { var o = document.getElementById('profileOverlay'); if (!o) return; o.classList.add('closing'); setTimeout(function() { o.classList.remove('show','closing'); }, 250); sfx('click'); }
 safeBind('profileBtn', function() { openProfile(); });
 safeBind('closeProfile', closeProfile);
 safeBind('profileCloseBtn', closeProfile);
@@ -1713,7 +1722,7 @@ function performUnifiedSearch(query) { var resultsEl = document.getElementById('
 document.addEventListener('click', function(e) { if (e.target.id !== 'search' && !e.target.closest('.search-results') && !e.target.closest('.search-wrap')) { document.getElementById('searchResults').classList.remove('show'); } });
 
 // ========== EXPORT / IMPORT ==========
-function exportAll() { Promise.all([dbGetAll('tracks'), dbGetAll('notes'), dbGetAll('wallpapers')]).then(function(res) { var data = { version:25, exportedAt: new Date().toISOString(), apps: apps, folders: folders, settings: settings, notes: res[1] || [], music: (res[0] || []).map(function(t) { return { name:t.name, type:t.type, videoId:t.videoId, url:t.url, duration:t.duration, liked:t.liked, cover:t.cover }; }), wallpapers: (res[2] || []).map(function(w) { return { data: w.data }; }), profile: profile }; var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }); var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'fly-launcher-backup-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); toast('Экспортировано', 'success'); }).catch(function() { toast('Ошибка экспорта', 'error'); }); }
+function exportAll() { Promise.all([dbGetAll('tracks'), dbGetAll('notes'), dbGetAll('wallpapers')]).then(function(res) { var data = { version:26, exportedAt: new Date().toISOString(), apps: apps, folders: folders, settings: settings, notes: res[1] || [], music: (res[0] || []).map(function(t) { return { name:t.name, type:t.type, videoId:t.videoId, url:t.url, duration:t.duration, liked:t.liked, cover:t.cover }; }), wallpapers: (res[2] || []).map(function(w) { return { data: w.data }; }), profile: profile }; var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }); var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'fly-launcher-backup-' + new Date().toISOString().slice(0, 10) + '.json'; a.click(); toast('Экспортировано', 'success'); }).catch(function() { toast('Ошибка экспорта', 'error'); }); }
 function importAll() { document.getElementById('backupInput').click(); }
 document.getElementById('backupInput').addEventListener('change', function(e) { var file = e.target.files[0]; if (!file) return; var reader = new FileReader(); reader.onload = function(ev) { try { var data = JSON.parse(ev.target.result); if (data.apps) { apps = data.apps; save(); } if (data.folders) { folders = data.folders; saveFolders(); } if (data.settings) { for (var k in data.settings) settings[k] = data.settings[k]; saveSettings(); } if (data.profile) { for (var pk in data.profile) profile[pk] = data.profile[pk]; saveProfile(); } if (data.notes && data.notes.length) { dbClear('notes').then(function() { return Promise.all(data.notes.map(function(n) { delete n.id; return dbAdd('notes', n); })); }).then(function() { return dbGetAll('notes'); }).then(function(list) { notes = list || []; renderNotes(); }); } if (data.music && data.music.length) { dbClear('tracks').then(function() { return Promise.all(data.music.map(function(t) { delete t.id; return dbAdd('tracks', t); })); }).then(function() { return dbGetAll('tracks'); }).then(function(list) { musicTracks = list || []; renderMusicList(); }); } if (data.wallpapers && data.wallpapers.length) { dbClear('wallpapers').then(function() { return Promise.all(data.wallpapers.map(function(w) { delete w.id; return dbAdd('wallpapers', w); })); }).then(function() { loadWallpaper(); }); } applySettings(); renderTabs(); renderApps(); renderSeason(); toast('Импортировано', 'success'); if (firebaseReady && currentUser) saveUserStateToFirebase(); } catch (e) { toast('Ошибка файла: ' + e.message, 'error'); } }; reader.readAsText(file); e.target.value = ''; });
 
@@ -1759,7 +1768,7 @@ var SETTINGS_CATS = {
   'Интерфейс': { icon:'🧱', items: [ { type:'toggle', key:'confirmDelete', label:'Подтверждение удаления' }, { type:'select', key:'fabPosition', label:'Позиция +', options:['right','left','center'], values:['Справа','Слева','Центр'] }, { type:'slider', key:'fabSize', label:'Размер +', min:40, max:70, unit:'px' }, { type:'slider', key:'settingsSize', label:'Размер настроек', min:36, max:64, unit:'px' }, { type:'slider', key:'gridAnimationDelay', label:'Задержка анимации', min:0, max:100, unit:'мс' }, { type:'slider', key:'toastDuration', label:'Длительность тоста', min:1000, max:5000, step:500, unit:'мс' }, { type:'toggle', key:'tabletMode', label:'Планшетный режим (форс)' } ]},
   'Анимации': { icon:'✨', items: [ { type:'toggle', key:'openAnim', label:'Анимация открытия' }, { type:'slider', key:'openAnimDuration', label:'Длительность', min:0.3, max:1.2, step:0.1, unit:'с' }, { type:'toggle', key:'loaderEnabled', label:'Экран загрузки' } ]},
   'Сохранение': { icon:'💾', items: [ { type:'action', label:'Экспортировать всё (JSON)', action:'exportAll' }, { type:'action', label:'Импортировать (JSON)', action:'importAll' }, { type:'toggle', key:'autoSync', label:'Автосинхронизация в Firebase (2с)' }, { type:'toggle', key:'onlineStatus', label:'Статус «онлайн» друзьям' }, { type:'action', label:'Очистить кэш приложений', action:'clearCache' }, { type:'action', label:'Сбросить приложения', action:'clearData' }, { type:'action', label:'Сбросить всё', action:'clearAll' } ]},
-  'О системе': { icon:'ℹ️', items: [ { type:'info', label:'Приложение', value:'Fly Launcher' }, { type:'info', label:'Версия', value:'25.0.0' }, { type:'info', label:'Создатель', value:'Fly Team' }, { type:'info', label:'Приложений', value:function() { return apps.length; } }, { type:'info', label:'Папок', value:function() { return folders.length; } }, { type:'info', label:'Треков', value:function() { return musicTracks.length; } }, { type:'info', label:'Заметок', value:function() { return notes.length; } }, { type:'info', label:'Тем', value:Object.keys(THEMES).length }, { type:'info', label:'Устройство', value:function() { return isTablet ? 'Планшет' : 'Телефон'; } }, { type:'info', label:'Firebase', value:function() { return firebaseReady ? 'подключён' : 'не подключён'; } }, { type:'info', label:'Аккаунт', value:function() { return currentUser ? (currentUser.email || 'гость') : (profile.uid ? 'локальный' : 'не вошёл'); } }, { type:'info', label:'Нативный мост', value:function() { return window.AndroidLauncher ? 'да' : 'нет (браузер)'; } } ]}
+  'О системе': { icon:'ℹ️', items: [ { type:'info', label:'Приложение', value:'Fly Launcher' }, { type:'info', label:'Версия', value:'26.0.0' }, { type:'info', label:'Создатель', value:'Fly Team' }, { type:'info', label:'Приложений', value:function() { return apps.length; } }, { type:'info', label:'Папок', value:function() { return folders.length; } }, { type:'info', label:'Треков', value:function() { return musicTracks.length; } }, { type:'info', label:'Заметок', value:function() { return notes.length; } }, { type:'info', label:'Тем', value:Object.keys(THEMES).length }, { type:'info', label:'Устройство', value:function() { return isTablet ? 'Планшет' : 'Телефон'; } }, { type:'info', label:'Firebase', value:function() { return firebaseReady ? 'подключён' : 'не подключён'; } }, { type:'info', label:'Аккаунт', value:function() { return currentUser ? (currentUser.email || 'гость') : (profile.uid ? 'локальный' : 'не вошёл'); } }, { type:'info', label:'Нативный мост', value:function() { return window.AndroidLauncher ? 'да' : 'нет (браузер)'; } } ]}
 };
 function renderSettingsTabs() { if (!settingsTabs) return; settingsTabs.innerHTML = ''; Object.keys(SETTINGS_CATS).forEach(function(cat) { var el = document.createElement('div'); el.className = 'settings-tab' + (activeSettingsCat === cat && !settingsSearchQuery ? ' active' : ''); el.textContent = SETTINGS_CATS[cat].icon + ' ' + cat; el.onclick = function() { settingsSearchQuery = ''; var si = document.getElementById('settingsSearchInput'); if (si) si.value = ''; activeSettingsCat = cat; renderSettingsTabs(); renderSettingsItems(); sfx('click'); }; settingsTabs.appendChild(el); }); }
 function renderSettingsItems() {
@@ -1805,7 +1814,7 @@ function applySettings() {
     var brandEl = document.querySelector('.brand'); if (brandEl) { brandEl.style.display = settings.showBrand ? 'flex' : 'none'; var bt2 = document.getElementById('brandText'); if (bt2) bt2.textContent = settings.brandText || 'Fly Launcher'; }
     var sw = document.querySelector('.search-wrap'); if (sw) sw.style.display = settings.showSearch ? 'block' : 'none';
     var tabsEl = document.getElementById('tabs'); if (tabsEl) tabsEl.style.display = settings.showTabs ? 'flex' : 'none';
-    var gridEl = document.getElementById('grid'); if (gridEl) { gridEl.style.display = settings.showGrid ? 'grid' : 'none'; gridEl.style.gap = (settings.appGridGap || 8) + 'px'; }
+    var gridEl = document.getElementById('grid'); if (gridEl) { gridEl.style.display = settings.showGrid ? 'grid' : 'none'; gridEl.style.gap = (settings.appGridGap || 10) + 'px'; }
     var fabEl = document.getElementById('fab'); if (fabEl) { fabEl.style.display = settings.showFAB ? 'flex' : 'none'; if (settings.fabPosition === 'left') { fabEl.style.right = 'auto'; fabEl.style.left = '18px'; fabEl.style.transform = ''; } else if (settings.fabPosition === 'center') { fabEl.style.right = 'auto'; fabEl.style.left = '50%'; fabEl.style.transform = 'translateX(-50%)'; } else { fabEl.style.right = '18px'; fabEl.style.left = 'auto'; fabEl.style.transform = ''; } if (settings.fabSize) { fabEl.style.width = settings.fabSize + 'px'; fabEl.style.height = settings.fabSize + 'px'; } }
     var setBtn = document.getElementById('settingsBtn'); if (setBtn) { setBtn.style.display = settings.showSettings ? 'flex' : 'none'; if (settings.settingsSize) { setBtn.style.width = settings.settingsSize + 'px'; setBtn.style.height = settings.settingsSize + 'px'; } }
     var menuBtn = document.getElementById('menuBtn'); if (menuBtn) menuBtn.style.display = settings.showMenuBtn ? 'flex' : 'none';
@@ -1839,7 +1848,7 @@ function toast(text, type) {
   toastTimer = setTimeout(function() { t.classList.remove('show'); }, settings.toastDuration || 2200);
 }
 
-// LOADER (быстрый VK-стиль)
+// LOADER
 function runLoader() {
   var loader = document.getElementById('loader');
   if (!loader) return;
@@ -1887,7 +1896,6 @@ function loadNativeApps() {
   } catch (e) { console.warn('native apps error:', e); }
 }
 
-// TABLET DETECT
 function detectTablet() { var w = window.innerWidth, h = window.innerHeight; var ua = navigator.userAgent || ''; var isTabletUA = /iPad|Tablet|PlayBook|Silk|Android(?!.*Mobile)/i.test(ua); var isTabletRes = Math.min(w, h) >= 600 && Math.max(w, h) >= 900; isTablet = settings.tabletMode || isTabletUA || isTabletRes; document.body.classList.toggle('tablet-mode', isTablet); }
 
 // START

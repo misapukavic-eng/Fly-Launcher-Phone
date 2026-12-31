@@ -1389,6 +1389,7 @@ document.getElementById('closeClock').onclick = function() { var o = document.ge
 document.getElementById('clockCloseBtn').onclick = function() { var o = document.getElementById('clockOverlay'); o.classList.add('closing'); setTimeout(function() { o.classList.remove('show','closing'); }, 250); };
 document.getElementById('clockOverlay').onclick = function(e) { if (e.target === this) { this.classList.add('closing'); var o = this; setTimeout(function() { o.classList.remove('show','closing'); }, 250); } };
 
+/* ===== ПРОФИЛЬ + FIREBASE (с сохранением и восстановлением) ===== */
 var currentUser = null;
 var profile = { firstName:'', lastName:'', prefix:'', nickname:'', status:'', avatar:null, provider:'local', uid:null };
 function loadProfile() { try { var raw = localStorage.getItem(PROFILE_KEY); if (raw) { var p = JSON.parse(raw); for (var k in p) profile[k] = p[k]; } } catch (e) {} renderProfileUI(); if (firebaseReady && currentUser) loadProfileFromFirebase(currentUser); }
@@ -1402,7 +1403,7 @@ function renderProfileUI() {
     if (profile.prefix) { var prefixMap = { mr:'Mr.', ms:'Ms.', dr:'Dr.', prof:'Prof.', lord:'Lord', king:'King' }; nameParts.push(prefixMap[profile.prefix] || profile.prefix); }
     if (profile.firstName) nameParts.push(profile.firstName);
     if (profile.lastName) nameParts.push(profile.lastName);
-    var displayName = nameParts.join(' ') || (logged ? 'Пользователь' : 'Гость');
+    var displayName = nameParts.join(' ') || (logged ? 'Пользователь' : (profile.firstName || 'Гость'));
     var displayNick = profile.nickname ? (profile.nickname.indexOf('@') === 0 ? profile.nickname : '@' + profile.nickname) : (profile.uid ? '@user' + String(profile.uid).slice(-4) : '@guest');
     var nEl = document.getElementById('profileNameDisplay'); if (nEl) nEl.textContent = displayName;
     var nickEl = document.getElementById('profileNickDisplay'); if (nickEl) nickEl.textContent = displayNick;
@@ -1425,7 +1426,6 @@ function renderProfileUI() {
     var loginBtn = document.getElementById('profileLoginEmailBtn'); if (loginBtn) loginBtn.style.display = logged ? 'none' : 'block';
     var regBtn = document.getElementById('profileRegisterEmailBtn'); if (regBtn) regBtn.style.display = logged ? 'none' : 'block';
     var resetBtn = document.getElementById('profileResetBtn'); if (resetBtn) resetBtn.style.display = logged ? 'none' : 'block';
-    if (window.AndroidLauncher) { if (googleBtn) googleBtn.style.display = 'none'; var gHint = document.getElementById('profileGuestHint'); if (gHint && !logged) gHint.textContent = 'Войдите через Email или заполните поля вручную.'; }
   } catch (e) { console.warn('renderProfileUI error:', e); }
 }
 
@@ -1480,21 +1480,38 @@ document.getElementById('profileSaveBtn').onclick = function() {
 function showProfileSuccess(msg) { toast(msg, 'success'); sfx('success'); }
 function showProfileError(msg) { toast(msg, 'error'); sfx('error'); }
 
+/* Загрузка профиля из Firestore:
+   - если данные на сервере есть — берём их;
+   - если пусто — заполняем из Google/Email и сразу сохраняем на сервер;
+   - локальные поля не затираются пустыми значениями. */
 function loadProfileFromFirebase(user) {
   if (!firebaseDb) return;
   firebaseDb.collection('users').doc(user.uid).get().then(function(doc) {
     if (doc.exists) {
       var d = doc.data();
-      profile.firstName = d.firstName || profile.firstName;
-      profile.lastName = d.lastName || profile.lastName;
-      profile.prefix = d.prefix || profile.prefix;
-      profile.nickname = d.nickname || profile.nickname;
-      profile.status = d.status || profile.status;
-      profile.avatar = d.avatar || profile.avatar;
+      profile.firstName = d.firstName || profile.firstName || '';
+      profile.lastName  = d.lastName  || profile.lastName  || '';
+      profile.prefix    = d.prefix    || profile.prefix    || '';
+      profile.nickname  = d.nickname  || profile.nickname  || '';
+      profile.status    = d.status    || profile.status    || '';
+      if (d.avatar) profile.avatar = d.avatar;
+      else if (!profile.avatar) profile.avatar = AVATAR_DEFAULT;
     } else {
-      if (user.displayName) { var parts = user.displayName.split(' '); profile.firstName = parts[0] || profile.firstName; profile.lastName = parts.slice(1).join(' ') || profile.lastName; }
-      if (user.email) profile.nickname = user.email.split('@')[0];
-      if (user.photoURL) profile.avatar = user.photoURL; else if (user.email) profile.avatar = AVATAR_DEFAULT;
+      if (user.displayName) {
+        var parts = user.displayName.split(' ');
+        profile.firstName = parts[0] || profile.firstName || '';
+        profile.lastName  = parts.slice(1).join(' ') || profile.lastName || '';
+      }
+      if (user.email && !profile.nickname) profile.nickname = user.email.split('@')[0];
+      if (user.photoURL) profile.avatar = user.photoURL;
+      else if (!profile.avatar) profile.avatar = AVATAR_DEFAULT;
+      if (firebaseReady && currentUser) {
+        firebaseDb.collection('users').doc(user.uid).set({
+          firstName: profile.firstName, lastName: profile.lastName, prefix: profile.prefix,
+          nickname: profile.nickname, status: profile.status, avatar: profile.avatar || null,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true }).catch(function(){});
+      }
     }
     profile.uid = user.uid;
     profile.provider = user.providerData[0] ? user.providerData[0].providerId : 'firebase';
@@ -1526,11 +1543,23 @@ function loadUserStateFromFirebase(uid) {
     }
   }).catch(function(e){ console.warn('loadUserState:', e); });
 }
+
+/* Выход: сбрасываем настройки/приложения/папки, но профиль (имя, фамилия, псевдоним, статус, аватар) СОХРАНЯЕМ локально,
+   чтобы при следующем входе он восстановился, а Firebase-данные его перезапишут. */
 function resetLocalOnLogoutKeepProfile() {
   settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
   apps = DEFAULT_APPS.slice();
   folders = [];
-  profile = { firstName: profile.firstName || '', lastName: profile.lastName || '', prefix: profile.prefix || '', nickname: profile.nickname || '', status: profile.status || '', avatar: profile.avatar || null, provider: 'local', uid: null };
+  profile = {
+    firstName: profile.firstName || '',
+    lastName: profile.lastName || '',
+    prefix: profile.prefix || '',
+    nickname: profile.nickname || '',
+    status: profile.status || '',
+    avatar: profile.avatar || null,
+    provider: 'local',
+    uid: null
+  };
   saveSettings(); save(); saveFolders(); saveProfile();
   var layer = document.getElementById('wallpaperLayer'); if (layer) { layer.classList.remove('show'); layer.style.backgroundImage = ''; }
   settings.wallpaperUrl = null; saveSettings();
@@ -2218,7 +2247,7 @@ window.addEventListener('load', function() {
 });
 
 // ============================================================
-// ===== INLINE EDITOR v2 (объекты, слои, эффекты) ============
+// ===== INLINE EDITOR v2 =====================================
 // ============================================================
 var FlyEditor = (function () {
   var st = {
@@ -2638,7 +2667,7 @@ var FlyEditor = (function () {
     if (id==='text') { title.textContent='Текст (перетаскивается по фото)'; var inp = el('input','editor-text-input'); inp.placeholder='Введите текст...'; inp.maxLength = 80; p.appendChild(inp); var colors = ['#ffffff','#000000','#8b5cf6','#d946ef','#f97316','#ef4444','#22c55e','#0ea5e9','#facc15']; var crow = el('div','editor-color-row'); var chosenColor = '#ffffff'; colors.forEach(function(col){ var dot = el('div','editor-color-dot'+(col===chosenColor?' active':'')); dot.style.background = col; dot.onclick = function(){ chosenColor=col; crow.querySelectorAll('.editor-color-dot').forEach(function(x){x.classList.remove('active');}); dot.classList.add('active'); }; crow.appendChild(dot); }); p.appendChild(crow); var sizeVal = 32; addSlider(p,'Размер',16,120,1,sizeVal,function(v){ sizeVal=v; }); addPanelActions(p, function(){ var txt = inp.value.trim(); if (!txt) { edToast('Введите текст','error'); return; } addObject({ type:'text', text:txt, color:chosenColor, size:sizeVal, x:0.5, y:0.5, scale:1, rot:0 }); commitTool(); }, cancelTool); return; }
     if (id==='sticker') { title.textContent='Стикеры (перетаскиваются)'; var grid = el('div','editor-emoji-grid'); var emojis = ['😀','😂','😍','😎','🥳','😢','😡','🤔','👍','👎','❤','🔥','✨','🌈','⭐','🎉','🎁','🍕','☕','🍦','🚀','🐶','🐱','🌺','🌙','☀','🎵','📷','💡','💎']; emojis.forEach(function(em){ var b = el('div','editor-emoji',em); b.onclick = function(){ addObject({ type:'sticker', emoji:em, size:64, x:0.5, y:0.5, scale:1, rot:0 }); }; grid.appendChild(b); }); p.appendChild(grid); addPanelActions(p, commitTool, cancelTool); return; }
     if (id==='pip') { title.textContent='Фото поверх (PIP)'; var info2 = el('div','','Нажмите «Выбрать фото» — оно появится поверх. Двигайте, масштабируйте, поворачивайте.'); info2.style.cssText='font-size:11px;color:var(--muted);text-align:center;'; p.appendChild(info2); var pickBtn = el('button','editor-chip active','📁 Выбрать фото'); pickBtn.style.cssText='padding:12px;border-radius:12px;font-size:13px;'; pickBtn.onclick = function(){ st.pipInput.click(); }; p.appendChild(pickBtn); addPanelActions(p, commitTool, cancelTool); return; }
-    if (id==='effects') { title.textContent='Эффекты (перетаскиваются)'; var grid2 = el('div','editor-effect-grid'); var effects = [ {emoji:'✨', label:'Блёстки', animated:true}, {emoji:'💎', label:'Кристалл', animated:true}, {emoji:'⭐', label:'Звезда', animated:false}, {emoji:'❤', label:'Сердце', animated:true}, {emoji:'🌟', label:'Сияние', animated:true}, {emoji:'❄', label:'Лёд', animated:false}, {emoji:'🔥', label:'Огонь', animated:true}, {emoji:'💫', label:'Вихрь', animated:true}, {emoji:'🪄', label:'Магия', animated:true} ]; effects.forEach(function(ef){ var b = el('button','editor-effect-btn'); b.innerHTML = '<div class="eff-ico">'+ef.emoji+'</div><div>'+ef.label+'</div>'; b.onclick = function(){ addObject({ type:'effect', emoji:ef.emoji, label:ef.label, animated:ef.animated, size:72, x:0.5, y:0.5, scale:1, rot:0 }); }; grid2.appendChild(b); }); p.appendChild(grid2); var hint = el('div','','Эффекты — это эмодзи-объекты. Их можно двигать, масштабировать, поворачивать. Анимированные пульсируют на превью (в экспорте — статичный кадр).'); hint.style.cssText='font-size:10px;color:var(--muted);text-align:center;padding:4px;'; p.appendChild(hint); addPanelActions(p, commitTool, cancelTool); return; }
+    if (id==='effects') { title.textContent='Эффекты (перетаскиваются)'; var grid2 = el('div','editor-effect-grid'); var effects = [ {emoji:'✨', label:'Блёстки', animated:true}, {emoji:'💎', label:'Кристалл', animated:true}, {emoji:'⭐', label:'Звезда', animated:false}, {emoji:'❤', label:'Сердце', animated:true}, {emoji:'🌟', label:'Сияние', animated:true}, {emoji:'❄', label:'Лёд', animated:false}, {emoji:'🔥', label:'Огонь', animated:true}, {emoji:'💫', label:'Вихрь', animated:true}, {emoji:'🪄', label:'Магия', animated:true} ]; effects.forEach(function(ef){ var b = el('button','editor-effect-btn'); b.innerHTML = '<div class="eff-ico">'+ef.emoji+'</div><div>'+ef.label+'</div>'; b.onclick = function(){ addObject({ type:'effect', emoji:ef.emoji, label:ef.label, animated:ef.animated, size:72, x:0.5, y:0.5, scale:1, rot:0 }); }; grid2.appendChild(b); }); p.appendChild(grid2); var hint = el('div','','Эффекты — это эмодзи-объекты. Их можно двигать, масштабировать, поворачивать.'); hint.style.cssText='font-size:10px;color:var(--muted);text-align:center;padding:4px;'; p.appendChild(hint); addPanelActions(p, commitTool, cancelTool); return; }
   }
 
   function addSlider(parent,label,min,max,step,val,onInput){
